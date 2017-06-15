@@ -18,7 +18,7 @@ By editing value of ```MECCANO_DEF_LANG``` you can set default language. Initial
 
 Save changes.	
 
-Now open web browser and go to address ```http://имя_хоста/install/``` to run web installer.
+Now open web browser and go to address ```http://host_name/install/``` to run web installer.
 
 ![webinstaller01.png](https://bitbucket.org/azexmail/phpmeccano/downloads/en.webinstaller01.png)
 
