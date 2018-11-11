@@ -95,6 +95,10 @@
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "name": {
             "type": "string",
             "minLength": 1,
@@ -118,7 +122,7 @@
             "minimum": 0
         }
     },
-    "required": ["name", "description", "time", "active", "usum"]
+    "required": ["id", "name", "description", "time", "active", "usum"]
 }
 ```
 
@@ -132,6 +136,9 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="group">
+            <element name="id"> <!-- идентификатор группы -->
+                <data type="positiveInteger" />
+            </element>
             <element name="name"> <!-- имя группы -->
                 <data type="string">
                     <param name="minLength">1</param>
@@ -505,6 +512,10 @@
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "username": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9_]{3,20}$"
@@ -536,7 +547,7 @@
             "maxLength": 50
         }
     },
-    "required": ["username", "fullname", "email", "time", "active", "gid", "group"]
+    "required": ["id", "username", "fullname", "email", "time", "active", "gid", "group"]
 }
 ```
 
@@ -550,6 +561,9 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="user">
+            <element name="id"> <!-- идентификатор пользователя -->
+                <data type="positiveInteger" />
+            </element>
             <element name="username"> <!-- имя пользователя -->
                 <data type="string">
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
@@ -609,25 +623,34 @@
 
 {
     "$schema": "http://json-schema.org/schema#",
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-            "id": {
-                "type": "integer",
-                "minimum": 1
-            },
-            "description": {
-                "type": "string",
-                "maxLength": 30
-            },
-            "limited": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1
-            }
+    "type": "object",
+    "properties": {
+        "uid": {
+            "type": "integer",
+            "minimum": 1
         },
-        "required": ["id", "description", "limited"]
+        "passwords": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 30
+                    },
+                    "limited": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                    }
+                },
+                "required": ["id", "description", "limited"]
+            }
+        }
     }
 }
 ```
@@ -642,10 +665,15 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="security">
+            <attribute name="uid"> <!-- идентификатор пользователя -->
+                <data type="positiveInteger" />
+            </attribute>
             <oneOrMore>
                 <element name="password"> <!-- инфомация о пароле -->
                     <element name="id"> <!-- идентификатор пароля -->
-                        <data type="positiveInteger" />
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
                     </element>
                     <element name="description"> <!-- описание пароля -->
                         <data type="string">
