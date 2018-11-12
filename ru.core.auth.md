@@ -93,4 +93,136 @@
 *```'core_auth_ip'```* - IP пользователя при прохождении аутентификации;  
 *```'core_auth_uagent'```* - юзер-агент браузера при прохождении аутентификации.
 
+** **
+
+**```DOMDocument userSessions(int $userId)```**
+
+**Описание**  
+Возвращает список с информацией о сессиях пользователя.
+
+**Принимаемые значения**  
+*```userId```* - идентификатор пользователя.
+
+**Возвращаемые значения**  
+В случае успеха возвращает список с информацией о сессиях пользователя в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "uid": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "sessions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "usi": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "ip": {
+                        "type": "string",
+                        "maxLength": 45
+                    },
+                    "useragent": {
+                        "type": "string",
+                        "maxLength": 512
+                    },
+                    "created": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+                    },
+                    "endtime": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+                    },
+                    "info": {
+                        "type": "string",
+                        "maxLength": 30
+                    }
+                },
+                "required": ["usi", "ip", "useragent", "created", "endtime", "info"]
+            }
+        }
+    }
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="list">
+            <attribute name="uid"> <!-- идентификатор пользователя, создавшего сессии -->
+                <data type="positiveInteger" />
+            </attribute>
+            <zeroOrMore>
+                <element name="session"> <!-- блок данных сессии -->
+                    <element name="usi"> <!-- уникальный идентификатор сессии -->
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
+                    </element>
+                    <element name="ip"> <!-- IP адрес, с которого была создана сессия -->
+                        <data type="string">
+                            <param name="maxLength">45</param>
+                        </data>
+                    </element>
+                    <element name="useragent"> <!-- юзер-агент браузера, с которого пользователь создал сессию -->
+                        <data type="string">
+                            <param name="maxLength">512</param>
+                        </data>
+                    </element>
+                    <element name="created"> <!-- время создания сессии -->
+                        <data type="string">
+                            <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                        </data>
+                    </element>
+                    <element name="endtime"> <!-- время истечения сессии -->
+                        <data type="string">
+                            <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                        </data>
+                    </element>
+                    <element name="info"> <!-- описание пароля, который использовался при создании сессии -->
+                        <data type="string">
+                            <param name="maxLength">30</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+``` 
+
+Структура массива описывается следующей схемой:
+
+```
+array("uid" => идентификатор_пользователя,
+    "sessions" => array(
+        array("usi" => идентификатор_сессии,
+            "ip" => IP_адрес,
+            "useragent" => юзерагент_браузера,
+            "created" => время_здания_сессии,
+            "endtime" => время_истечения_сессии,
+            "info" => описание_используемого_пароля),
+        array(...),
+        ...
+    )
+)
+```
+
 **[>>> Содержание <<<](ru.index)**
