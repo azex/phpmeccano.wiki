@@ -20,7 +20,7 @@ Sets a connection to database.
 
 ** **
 
-**```bool userLogin(string $username, string $password, bool $useCookie = TRUE, string $cookieTime = 'month', bool $log = TRUE, bool $blockBrute = FALSE)```**
+**```bool userLogin(string $username, string $password, bool $useCookie = TRUE, string $cookieTime = 'month', bool $log = TRUE, bool $blockBrute = FALSE, $cleanSessions = TRUE)```**
 
 **Description**  
 Passes user authentication.
@@ -31,7 +31,8 @@ Passes user authentication.
 *```log```* - a flag to record event of authentication in log.  
 *```useCookie```* - a flag to create cookie for the next time authentication.  
 *```cookieTime```* - a parameter that sets storage time of cookie. Allowed values ```'hour'```, ```'day'```, ```'week'```, ```'two-weeks'```, ```'mounth'```, ```'half-year'``` и ```'year'```. If parameter is set incorrectly, then cookie won't be stored.  
-*```blockBrute```* - a flag to temporarily block authentication of user by password after some attempts of input of incorrect passwords to prevent password brute force. ```TRUE``` - protection is used, ```FALSE``` - protection is not used.
+*```blockBrute```* - a flag to temporarily block authentication of user by password after some attempts of input of incorrect passwords to prevent password brute force. ```TRUE``` - protection is used, ```FALSE``` - protection is not used.  
+*```cleanSessions```* - a flag to clean all expired sessions of the user. ```TRUE``` - all expired sessions of the user are deleted, ```FALSE``` - aren't deleted, expired sessions are still kept in the database.
 
 **Return values**  
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
@@ -100,7 +101,7 @@ In case of success the following session variables are created:
 **```DOMDocument userSessions(int $userId)```**
 
 **Description**  
-Returns list with data of the user sessions.
+Returns list with data of actual sessions and deletes expired sessions of the user.
 
 **Parameters**  
 *```userId```* - user identifier.
@@ -226,5 +227,32 @@ array("uid" => user_identifier,
     )
 )
 ```
+
+** **
+
+**```bool destroyAllSessions(int $userId)```**
+
+**Description**  
+Deletes all existing sessions of the specified user.
+
+**Return values**  
+*```userId```* - user identifier.
+
+**Reurn values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+** **
+
+**```bool destroySession(int $userId, string $sesId)```**
+
+**Описание**  
+Deletes specified session of the user.
+
+**Принимаемые значения**  
+*```userId```* - user identifier.  
+*```sesId```* - session identifier (GUID).
+
+**Возвращаемые значения**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 **[>>> Contents <<<](en.index)**
