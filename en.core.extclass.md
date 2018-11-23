@@ -53,17 +53,19 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```int checkFuncAccess(string $plugin, string $func)```**
+**```int checkFuncAccess(string $plugin, string $func, int $userId = 0)```**
 
 **Description**  
-Checks access value by defined plugin and function.
+Checks access value for the user groups by the specified plugin and function, and also by the user identifier if it's needed.
 
 **Parameters**  
 *```plugin```* - plugin name, matches pattern *[a-zA-Z\d_]{3,30}*.  
-*```func```* - name of plugin function.
+*```func```* - name of plugin function.  
+*```userId```* - user identifier.
 
 **Return values**  
-Returns ```1``` if access is allowed and returns ```0``` if access is restricted. In case of failure returns ```FALSE```. Returns value for user group if session is authenticated. Otherwise returns value for nonauthenticated session.
+Returns ```1``` if access is allowed and returns ```0``` if access is restricted. In case of failure returns ```FALSE```. Returns value for user group if session is authenticated. Otherwise returns value for nonauthenticated session.  
+While active session, if the value of ```userId``` is equal to the identifier of the user, then returns 1. If the value of ```userId``` isn't equal to the identifier of the user, then access value is checked by the group policies.
 
 ** **
 
