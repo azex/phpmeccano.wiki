@@ -211,7 +211,7 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
-Array structure is described by the following schema:
+Array structure has a view like:
 
 ```
 array("uid" => user_identifier,
