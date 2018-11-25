@@ -124,7 +124,7 @@
 
 ** **
 
-**```DOMDocument / bool groupPolicyList(string $plugin, int $groupId, string $code = MECCANO_DEF_LANG)```**
+**```DOMDocument / bool / array groupPolicyList(string $plugin, int $groupId, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
 Возвращает политики доступа по заданным плагину, идентификатору группы и языку.
@@ -135,7 +135,7 @@
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*. Значение ```NULL``` приравнивается к ```MECCANO_DEF_LANG```.
 
 **Возвращаемые значения**  
-В случае успеха возвращает политики доступа в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает политики доступа в виде объекта ```DOMDocument```, либо строки в формате ```JSON```, иначе возвращает ```FALSE```.  
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -230,9 +230,25 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array('plugin' => "имя_плагина",
+    'group' => идентификатор_группы,
+    'functions' => array(
+        array('id' => идентификатор_описания_политики,
+        'short' => "короткое_описание_политики",
+        'name' => "имя_функции",
+        'access' => значение_доступа),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```array getPolicyDescById(int $id)```**
+**```DOMDocument / bool / array getPolicyDescById(int $id)```**
 
 **Описание**  
 Возращает короткое и полное описание политики доступа по идентификатору.
@@ -241,7 +257,66 @@
 *```id```* - идентификатор описания политики.
 
 **Возвращаемые значения**  
-Описание политики в виде массива вида ```array('short' => "short_description", 'detailed' => "detailed_description")```, иначе ```FALSE```.
+В случае успеха возвращает описания политики в виде объекта ```DOMDocument```, либо строки в формате ```JSON```, иначе возвращает ```FALSE```.  
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "short": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "detailed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+        }
+    },
+    "required": ["short", "detailed"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="policy">
+            <element name="short"> <!-- короткое описание политики -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="detailed"> <!-- детальное описание политики -->
+                <data type="string">
+                    <param name="minLength">0</param>
+                    <param name="maxLength">1024</param>
+                </data>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'short' => "короткое_описание",
+    'detailed' => "детальное_описание"
+)
+```
 
 ** **
 

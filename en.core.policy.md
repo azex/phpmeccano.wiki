@@ -124,7 +124,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```DOMDocument / bool groupPolicyList(string $plugin, int $groupId, string $code = MECCANO_DEF_LANG)```**
+**```DOMDocument / bool / array groupPolicyList(string $plugin, int $groupId, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
 Returns access policies by defined plugin, group identifier and language.
@@ -230,9 +230,25 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array('plugin' => "plugin_name",
+    'group' => group_identifier,
+    'functions' => array(
+        array('id' => identifier_of_policy_description,
+        'short' => "short_description_of_a_policy",
+        'name' => "function_name",
+        'access' => access_value),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```array getPolicyDescById(int $id)```**
+**```DOMDocument / bool / array getPolicyDescById(int $id)```**
 
 **Description**  
 Returns short and detailed description of access policy by identifier.
@@ -241,7 +257,66 @@ Returns short and detailed description of access policy by identifier.
 *```id```* - identifier of policy description.
 
 **Return values**  
-Policy description as array of view ```array('short' => "short_description", 'detailed' => "detailed_description")```, otherwise ```FALSE```.
+In case of success returns policy description as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "short": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "detailed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+        }
+    },
+    "required": ["short", "detailed"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="policy">
+            <element name="short"> <!-- short description of a policy -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="detailed"> <!-- detailed description of a policy -->
+                <data type="string">
+                    <param name="minLength">0</param>
+                    <param name="maxLength">1024</param>
+                </data>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'short' => "short_description",
+    'detailed' => "detailed_description"
+)
+```
 
 ** **
 
