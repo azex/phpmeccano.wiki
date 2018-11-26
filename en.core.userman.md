@@ -171,6 +171,19 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'id' => group_identifier,
+    'name' => group_name,
+    'description' => group_description,
+    'time' => time_of_group_creation,
+    'active' => group_status,
+    'usum' => total_amount_of_users
+)
+```
+
 ** **
 
 **```bool setGroupName(int $groupId, string $groupName, bool $log = TRUE)```**
@@ -318,6 +331,21 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => group_identifier,
+        'name' => group_name,
+        'time' => time_of_group_creation,
+        'active' => group_status
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 *```DOMDocument getAllGroups(array $orderBy = array('id'), bool $ascent = FALSE)```*
@@ -403,6 +431,21 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => group_identifier,
+        'name' => group_name,
+        'time' => time_of_group_creation,
+        'active' => group_status
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -606,6 +649,23 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+    'id' => user_identifier,
+    'username' => username,
+    'fullname' => full_user_name,
+    'email' => e-mail_address,
+    'time' => time_of_user_creation,
+    'active' => user_status,
+    'gid' => identifier_of_the_user_group,
+    'group' => name_of_the_user_group
+)
+)
+```
+
 ** **
 
 **```DOMDocument userPasswords(int $userId)```**
@@ -693,6 +753,23 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'uid' => user_identifier,
+    'passwords' => array(
+        array(
+            'id' => password_identifier,
+            'description' => password_description,
+            'limited' => password_type
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -959,6 +1036,25 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        id' => user_identifier,
+        'username' => username,
+        'fullname' => full_user_name,
+        'email' => e-mail_address,
+        'group' => name_of_the_user_group,
+        'gid' => identifier_of_the_user_group,
+        'time' => time_of_user_creation,
+        'active' => user_status
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument getAllUsers(array $orderBy = array('id'), bool $ascent = FALSE)```**
@@ -1079,6 +1175,25 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        id' => user_identifier,
+        'username' => username,
+        'fullname' => full_user_name,
+        'email' => e-mail_address,
+        'group' => name_of_the_user_group,
+        'gid' => identifier_of_the_user_group,
+        'time' => time_of_user_creation,
+        'active' => user_status
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
