@@ -650,7 +650,7 @@ Returns titles as array ```array('title_name' => "title" ...)``` in case of succ
 
 ** **
 
-**```DOMDocument getAllTextsXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getAllTextsList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of all text titles by defined section, plugin, and language code.
@@ -800,7 +800,7 @@ Array like ```array('records' => int $totalTexts, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTextsXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextsList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns a page with text titles by defined section, plugin and language code.
@@ -955,7 +955,7 @@ Array like ```array('records' => int $totalTitles, 'pages' => int $totalPages)``
 
 ** **
 
-**```DOMDocument getTitlesXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitlesList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns page with titles by defined section, plugin and language code.
@@ -1061,7 +1061,7 @@ XML structure is described by the following schema RELAX NG:
 
 ** **
 
-**```DOMDocument getAllTitlesXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getAllTitlesList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of all titles by defined section, plugin, and language code.
@@ -1191,7 +1191,7 @@ Array like ```array('records' => int $totalSections, 'pages' => int $totalPages)
 
 ** **
 
-**```DOMDocument getTextSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTextSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of text sections of the plugin.
@@ -1310,7 +1310,7 @@ Returns summary data about title sections of the plugin.
 
 ** **
 
-**```DOMDocument getTitleSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of title sections of the plugin.
@@ -1430,7 +1430,7 @@ Array like ```array('records' => int $totalNames, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTextNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of text names by plugin and section.
@@ -1555,7 +1555,7 @@ Array like ```array('records' => int $totalNames, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTitleNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of title names by plugin and section.

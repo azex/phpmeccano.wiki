@@ -650,7 +650,7 @@
 
 ** **
 
-**```DOMDocument getAllTextsXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getAllTextsList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовков всех текстов по заданным разделу, плагину и коду языка.
@@ -800,7 +800,7 @@
 
 ** **
 
-**```DOMDocument getTextsXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextsList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает страницу с заголовками текстов по заданным разделу, плагину и коду языка.
@@ -955,7 +955,7 @@
 
 ** **
 
-**```DOMDocument getTitlesXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitlesList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает страницу с заголовками по заданным разделу, плагину и коду языка.
@@ -1061,7 +1061,7 @@
 
 ** **
 
-**```DOMDocument getAllTitlesXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getAllTitlesList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список всех заголовков по заданным разделу, плагину и коду языка.
@@ -1191,7 +1191,7 @@
 
 ** **
 
-**```DOMDocument getTextSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTextSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список текстовых разделов плагина.
@@ -1310,7 +1310,7 @@
 
 ** **
 
-**```DOMDocument getTitleSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовочных разделов плагина.
@@ -1430,7 +1430,7 @@
 
 ** **
 
-**```DOMDocument getTextNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список текстовых имен по плагину и разделу.
@@ -1555,7 +1555,7 @@
 
 ** **
 
-**```DOMDocument getTitleNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовочных имен по плагину и разделу.
