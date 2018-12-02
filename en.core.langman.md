@@ -663,7 +663,8 @@ Returns list of all text titles by defined section, plugin, and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a whole list of text titles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a whole list of text titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -767,6 +768,26 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "texts" => array(
+        array(
+            "id" => text_identifier,
+            "title" => text_title,
+            "name" => text_name,
+            "created" => date_of_text_creation,
+            "edited" => date_of_text_editing
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
