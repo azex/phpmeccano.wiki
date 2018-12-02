@@ -104,7 +104,8 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 Returns a list of available languages.
 
 **Return values**  
-In case of success returns a list of available language as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a list of available language as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1013,7 +1014,8 @@ Returns page with titles by defined section, plugin and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a page with titles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a page with titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1099,6 +1101,24 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "titles" => array(
+        array(
+            "id" => title_identifier,
+            "title" => title,
+            "name" => title_name
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -1266,7 +1286,8 @@ Returns list of text sections of the plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns list of text plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of text plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1385,7 +1406,8 @@ Returns list of title sections of the plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns list of title plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of title plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1506,7 +1528,8 @@ Returns list of text names by plugin and section.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns text names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns text names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1631,7 +1654,8 @@ Returns list of title names by plugin and section.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns title names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns title names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
