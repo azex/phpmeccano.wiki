@@ -1286,7 +1286,7 @@ Returns list of text sections of the plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns list of text plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+In case of success returns list of text plugins of the plugin as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
 
 JSON structure is described by the following schema JSON Schema:
 
@@ -1374,6 +1374,26 @@ XML structure is described by the following schema RELAX NG:
         </data>
     </define>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "plugin" => plugin_name,
+    "sections" => array(
+        array(
+            "id" => section_identifier,
+            "name" => section_name,
+            "static" => section_type,
+            "contains" => number_of_records
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
 ```
 
 ** **
