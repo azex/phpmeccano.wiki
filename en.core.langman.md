@@ -104,7 +104,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 Returns a list of available languages.
 
 **Return values**  
-In case of success returns a list of available language as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. 
+In case of success returns a list of available language as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
 
 JSON structure is described by the following schema JSON Schema:
 
@@ -177,6 +177,21 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        "id" => language_identifier,
+        "code" => language_code,
+        "name" => language_name,
+        "dir" => text_direction
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
