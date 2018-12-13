@@ -930,7 +930,7 @@ XML structure is described by the following schema RELAX NG:
             </attribute>
             <zeroOrMore>
                 <element name="text"> <!-- text node -->
-                    <element name="id"> <!-- text identitifer -->
+                    <element name="id"> <!-- text identifer -->
                         <data type="positiveInteger" />
                     </element>
                     <element name="title"> <!-- text title -->
