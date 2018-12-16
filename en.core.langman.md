@@ -619,7 +619,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```array getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
 Returns title by defined name, section, plugin and language code.
@@ -631,7 +631,66 @@ Returns title by defined name, section, plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns title and text direction as array ```array('title' => "sample text title", 'dir' => "text direction [ltr of rtl]")``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns title and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- title -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample title", 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 
@@ -694,28 +753,28 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="text">
-            <element name="title"> <!-- заголовок текста -->
+            <element name="title"> <!-- text title -->
                 <data type="string">
                     <param name="maxLength">128</param>
                 </data>
             </element>
-            <element name="document"> <!-- текст -->
+            <element name="document"> <!-- text -->
                 <data type="string">
                     <param name="minLength">1</param>
                     <param name="maxLength">65535</param>
                 </data>
             </element>
-            <element name="created"> <!-- дата создания текста -->
+            <element name="created"> <!-- date of the text creation -->
                 <data type="string">
                     <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
                 </data>
             </element>
-            <element name="edited"> <!-- дата последнего редактирования текста -->
+            <element name="edited"> <!-- date of the last text editing -->
                 <data type="string">
                     <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
                 </data>
             </element>
-            <element name="dir"> <!-- направление текста -->
+            <element name="dir"> <!-- text direction -->
                 <choice>
                     <value>ltr</value>
                     <value>rtl</value>
@@ -736,6 +795,7 @@ array(
     'edited' => 0000-00-00 00:00:00, 
     'dir' => "text direction [ltr of rtl]"
 )
+```
 
 ** **
 
@@ -952,28 +1012,28 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="text">
-            <element name="title"> <!-- заголовок текста -->
+            <element name="title"> <!-- text title -->
                 <data type="string">
                     <param name="maxLength">128</param>
                 </data>
             </element>
-            <element name="document"> <!-- текст -->
+            <element name="document"> <!-- text -->
                 <data type="string">
                     <param name="minLength">1</param>
                     <param name="maxLength">65535</param>
                 </data>
             </element>
-            <element name="created"> <!-- дата создания текста -->
+            <element name="created"> <!-- date of the text creation -->
                 <data type="string">
                     <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
                 </data>
             </element>
-            <element name="edited"> <!-- дата последнего редактирования текста -->
+            <element name="edited"> <!-- date of the last text editing -->
                 <data type="string">
                     <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
                 </data>
             </element>
-            <element name="dir"> <!-- направление текста -->
+            <element name="dir"> <!-- text direction -->
                 <choice>
                     <value>ltr</value>
                     <value>rtl</value>
@@ -994,6 +1054,7 @@ array(
     'edited' => 0000-00-00 00:00:00, 
     'dir' => "text direction [ltr of rtl]"
 )
+```
 
 ** **
 
