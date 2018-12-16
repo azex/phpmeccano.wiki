@@ -635,7 +635,7 @@ Returns title and text direction as array ```array('title' => "sample text title
 
 ** **
 
-**```array / bool / DOMDocument getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
 Returns title and text by defined name, section, plugin and language code.
@@ -896,7 +896,7 @@ array(
 
 ** **
 
-**```array getTextById(int $id)```**
+**```array / bool / DOMDocument / string getTextById(int $id)```**
 
 **Description**  
 Returns text by defined identifier.
@@ -905,7 +905,95 @@ Returns text by defined identifier.
 *```id```* - text identifier.
 
 **Return values**  
-In case of success returns title and text as array like ```array('title' => "sample text title",'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00)```, otherwise returns ```FALSE```.
+In case of success returns title, text, time of creation/editing and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- заголовок текста -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- текст -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- дата создания текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- дата последнего редактирования текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample text title", 
+    'document' => "sample text", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "text direction [ltr of rtl]"
+)
 
 ** **
 
