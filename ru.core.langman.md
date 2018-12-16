@@ -635,7 +635,7 @@ array(
 
 ** **
 
-**```array getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
 Возвращает заголовок и текст по заданным имени, разделу, плагину и коду языка.
@@ -647,7 +647,95 @@ array(
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовок, текст, время создания/редактирования и направление отображения текста как массив вида ```array('title' => "sample text title", 'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00, 'dir' => "text direction [ltr of rtl]")```, иначе ```FALSE```.
+В случае успеха возвращает заголовок, текст, время создания/редактирования и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- заголовок текста -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- текст -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- дата создания текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- дата последнего редактирования текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка текста", 
+    'document' => "пример текста", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "направление текста [ltr или rtl]"
+)
 
 ** **
 
