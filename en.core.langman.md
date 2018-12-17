@@ -1497,7 +1497,7 @@ array(
 
 ** **
 
-**```string getTitleById(int $id)```**
+**```array / bool / DOMDocument / string getTitleById(int $id)```**
 
 **Description**  
 Returns title by identifier.
@@ -1506,7 +1506,66 @@ Returns title by identifier.
 *```id```* - title identifier.
 
 **Return values**  
-Returns title as string. Otherwise returns ```FALSE```.
+In case of success returns title and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- title -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample title", 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 

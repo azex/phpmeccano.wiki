@@ -631,7 +631,6 @@ array(
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовок и направление отображения текста как массив вида ```array('title' => "sample text title", 'dir' => "text direction [ltr of rtl]")```, иначе ```FALSE```.
 В случае успеха возвращает заголовок и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
 
 Структура JSON описывается следующей схемой JSON Schema:
@@ -1498,7 +1497,7 @@ array(
 
 ** **
 
-**```string getTitleById(int $id)```**
+**```array / bool / DOMDocument / string getTitleById(int $id)```**
 
 **Описание**  
 Возвращает заголовок по идентификатору.
@@ -1507,7 +1506,66 @@ array(
 *```id```* - идентификатор заколовка.
 
 **Возвращаемые значения**  
-Заголовок, как строку. Иначе возвращает ```FALSE```.
+В случае успеха возвращает заголовок и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- заголовок -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка", 
+    'dir' => "направление текста [ltr или rtl]"
+)
+```
 
 ** **
 
