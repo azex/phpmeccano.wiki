@@ -1222,7 +1222,7 @@ array(
 **```array getTexts($section, $plugin, $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
-Возвращает заголовки текстов по заданным разделу, плагину и коду языка.
+Возвращает все тексты с заголовками по заданным разделу, плагину и коду языка для использования по принципу ключ-значение.
 
 **Принимаемые значения**  
 *```section```* - имя раздела, соответствующее шаблону *[a-zA-Z\d_]{3,40}*.  
@@ -1230,7 +1230,84 @@ array(
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-Заголовки раздела в виде массива вида ```array('text_name' => "text" ...)```, иначе ```FALSE```.
+В случае успеха возвращает все тексты с заголовками в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "object",
+            "properties": {
+                "title" : {
+                    "type": "string",
+                    "maxLength": 128
+                },
+                "document": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65535
+                }
+            },
+            "required": ["title", "document"]
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="texts">
+            <zeroOrMore>
+                <element name="text"> <!-- блок текста -->
+                    <attribute name="name"> <!-- имя текста -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <element name="title"> <!-- заголовок текста -->
+                        <data type="string">
+                            <param name="maxLength">128</param>
+                        </data>
+                    </element>
+                    <element name="document"> <!-- текст документа -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">65535</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "имя_текста" => array(
+        "title" => "заголовок текста",
+        "document" => "текст документа"
+    ),
+    "другое_имя_текста" => array(...)
+    ...
+)
+```
 
 ** **
 

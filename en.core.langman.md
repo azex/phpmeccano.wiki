@@ -1222,7 +1222,7 @@ array(
 **```array getTexts($section, $plugin, $code = MECCANO_DEF_LANG)```**
 
 **Description**  
-Returns text titles by defined section plugin and language code.
+Returns all texts with titles by defined section plugin and language code for using it by principle key-value.
 
 **Parameters**  
 *```section```* - section name, matches pattern *[a-zA-Z\d_]{3,40}*.  
@@ -1230,7 +1230,84 @@ Returns text titles by defined section plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns section titles as array like ```array('text_name' => "text" ...)```, otherwise returns ```FALSE```.
+In case of success returns all texts with titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "object",
+            "properties": {
+                "title" : {
+                    "type": "string",
+                    "maxLength": 128
+                },
+                "document": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65535
+                }
+            },
+            "required": ["title", "document"]
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="texts">
+            <zeroOrMore>
+                <element name="text"> <!-- text block -->
+                    <attribute name="name"> <!-- text name -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <element name="title"> <!-- text title -->
+                        <data type="string">
+                            <param name="maxLength">128</param>
+                        </data>
+                    </element>
+                    <element name="document"> <!-- document text -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">65535</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "text_name" => array(
+        "title" => "text title",
+        "document" => "document text"
+    ),
+    "other_text_name" => array(...)
+    ...
+)
+```
 
 ** **
 
