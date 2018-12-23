@@ -267,6 +267,10 @@ array('plugin' => "имя_плагина",
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "short": {
             "type": "string",
             "minLength": 1,
@@ -292,6 +296,9 @@ array('plugin' => "имя_плагина",
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="policy">
+            <element name="id"> <!-- идентификатор политики -->
+                <data type="positiveInteger" />
+            </element>
             <element name="short"> <!-- короткое описание политики -->
                 <data type="string">
                     <param name="minLength">1</param>
@@ -313,6 +320,7 @@ array('plugin' => "имя_плагина",
 
 ```
 array(
+    'id' => идентификатор_политики,
     'short' => "короткое_описание",
     'detailed' => "детальное_описание"
 )

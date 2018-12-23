@@ -267,6 +267,10 @@ JSON structure is described by the following schema JSON Schema:
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "short": {
             "type": "string",
             "minLength": 1,
@@ -292,6 +296,9 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="policy">
+            <element name="id"> <!-- policy identifier -->
+                <data type="positiveInteger" />
+            </element>
             <element name="short"> <!-- short description of a policy -->
                 <data type="string">
                     <param name="minLength">1</param>
@@ -313,6 +320,7 @@ Array structure has a view like:
 
 ```
 array(
+    'id' => policy_identifier,
     'short' => "short_description",
     'detailed' => "detailed_description"
 )
