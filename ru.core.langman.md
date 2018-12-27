@@ -802,7 +802,7 @@ array(
 **```array getTitles(string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
-Возвращает все заголовки по заданным разделу, плагину и коду языка.
+Возвращает все заголовки по заданным разделу, плагину и коду языка для использования по принципу ключ-значение.
 
 **Принимаемые значения**  
 *```section```* - имя раздела, соответствующее шаблону *[a-zA-Z\d_]{3,40}*.  
@@ -810,7 +810,62 @@ array(
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-Заголовки раздела в виде массива вида ```array('title_name' => "title" ...)```, иначе ```FALSE```.
+В случае успеха возвращает все заголовки в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="titles">
+            <zeroOrMore>
+                <element name="title"> <!-- блок заголовка -->
+                    <attribute name="name"> <!-- имя заголовка -->
+                        <data type="string"> <!-- заголовок -->
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <data type="string">
+                        <param name="minLength">1</param>
+                        <param name="maxLength">128</param>
+                    </data>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "title1" => "заголовок #1",
+    "title2" => "заголовок #2"
+    ...
+)
+```
 
 ** **
 

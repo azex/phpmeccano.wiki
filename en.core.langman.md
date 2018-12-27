@@ -802,7 +802,7 @@ array(
 **```array getTitles(string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
-Returns all title by defined section, plugin and language code.
+Returns all titles by defined section plugin and language code for using it by principle key-value.
 
 **Parameters**  
 *```section```* - section name, matches pattern *[a-zA-Z\d_]{3,40}*.  
@@ -810,7 +810,62 @@ Returns all title by defined section, plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns titles as array ```array('title_name' => "title" ...)``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns all titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="titles">
+            <zeroOrMore>
+                <element name="title"> <!-- title node -->
+                    <attribute name="name"> <!-- title name -->
+                        <data type="string"> <!-- title -->
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <data type="string">
+                        <param name="minLength">1</param>
+                        <param name="maxLength">128</param>
+                    </data>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "title1" => "title #1",
+    "title2" => "title #2"
+    ...
+)
+```
 
 ** **
 
