@@ -449,7 +449,8 @@ Returns information about installed plugin.
 *```plugin```* - short name of installed plugin, matches pattern *[a-zA-Z\d_]{3,30}*.
 
 **Return values**  
-In case of success returns information about installed plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns information about installed plugin as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -559,6 +560,22 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "short" => 'plugin name',
+    "full" => 'ull name of the plugin',
+    "version" => 'plugin version',
+    "time" => 'date and time of the plugin installation',
+    "about" => 'description of the plugin',
+    "credits" => 'developers of the plugin',
+    "url" => 'web site of the plugin',
+    "email" => 'e-mail address for contact',
+    "license" => 'license that is used for plugin'
+)
 ```
 
 ** **
