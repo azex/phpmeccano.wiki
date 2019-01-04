@@ -155,7 +155,8 @@ Returns information about unpacked package.
 *```plugin```* - name of unpacked plugin, matches pattern *[a-zA-Z\d_]{3,30}*.
 
 **Return values**  
-In case of success returns information about unpacked package as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns information about unpacked package as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -277,6 +278,23 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'short' => 'plugin name',
+    'full' => 'full name of the plugin',
+    'version' => 'plugin version',
+    'about' => 'plugin description',
+    'credits' => 'developers of the plugin',
+    'url' => 'web site of the plugin',
+    'email' => 'contact e-mail address',
+    'license' => 'license used by the plugin',
+    'depends' => 'dependences required for plugin',
+    'action' => 'action that can be done'
+)
 ```
 
 ** **
