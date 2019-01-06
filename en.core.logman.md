@@ -335,7 +335,8 @@ Returns page from event log by defined plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns page from event log as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns page from event log as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -416,6 +417,24 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'plugin' => 'plugin name',
+    'records' => array(
+        array(
+            'id' => record_identifier,
+            'time' => 'date and time of event recording',
+            'event' => 'description of event',
+            'user' => 'username from name of whom a record was made; if M - non-authenticated user'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
