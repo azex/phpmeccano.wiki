@@ -58,7 +58,8 @@ Reads and returns comments of the defined topic.
 *```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns comments of the defined topic as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE``.  
+In case of success returns comments of the defined topic as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -158,7 +159,7 @@ XML structure is described by the following schema RELAX NG:
                             <param name="maxLength">100</param>
                         </data>
                     </element>
-                    <element name="cid"> <!-- identifier othe commen -->
+                    <element name="cid"> <!-- identifier of the comment -->
                         <data type="string">
                             <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
                         </data>
@@ -191,6 +192,29 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum_mark,
+    'maxmark' => maximum_mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **

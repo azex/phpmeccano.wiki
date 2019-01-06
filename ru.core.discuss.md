@@ -57,7 +57,8 @@
 *```rpp```* - желаемое максимальное количество записей на странице. Число от 1 и выше. Если значение меньше 1, то оно приравнивается к 1.
 
 **Возвращаемые значения**
-В случае успеха возвращает комментарии к теме в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает комментарии к теме в виде объекта ```DOMDocument```, строки в формате JSON, либо массива ,иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -152,7 +153,7 @@
                             <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                         </data>
                     </element>
-                    <element name="fullname"> <!-- польное имя пользователя -->
+                    <element name="fullname"> <!-- полное имя пользователя -->
                         <data type="string">
                             <param name="maxLength">100</param>
                         </data>
@@ -190,6 +191,29 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'topic' => 'название темы',
+    'tid' => 'идентификатор темы',
+    'minmark' => минимальная_метка,
+    'maxmark' => максимальная_метка,
+    'comments' => array(
+        array(
+            'username' => 'имя пользователя',
+            'fullname' => 'полное имя пользователя',
+            'cid' => 'идентификатор комментария',
+            'pcid' => 'идентификатор родительского комментария',
+            'text' => 'текст комментария',
+            'time' => 'время создания комментария'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -277,7 +301,7 @@
                             <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                         </data>
                     </element>
-                    <element name="fullname"> <!-- польное имя пользователя -->
+                    <element name="fullname"> <!-- полное имя пользователя -->
                         <data type="string">
                             <param name="maxLength">100</param>
                         </data>
@@ -401,7 +425,7 @@
                             <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                         </data>
                     </element>
-                    <element name="fullname"> <!-- польное имя пользователя -->
+                    <element name="fullname"> <!-- полное имя пользователя -->
                         <data type="string">
                             <param name="maxLength">100</param>
                         </data>
