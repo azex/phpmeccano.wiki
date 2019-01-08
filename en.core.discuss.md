@@ -48,6 +48,176 @@ In case of success returns identifier (GUID) of the created comment. Otherwise r
 
 ** **
 
+**```string / DOMDocument / bool getAllComments(string $topicId)```**
+
+**Description**  
+Reads and returns comments of the defined topic.
+
+**Parameters**  
+*```topicId```* - topic identifier.  
+
+**Return values**  
+In case of success returns comments of the defined topic as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "comments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_]{3,20}$"
+                    },
+                    "fullname": {
+                        "type": ["string", "null"],
+                        "maxLength": 100
+                    },
+                    "cid": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "pcid": {
+                        "type": ["string", "null"],
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                    },
+                    "time": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+                    }
+                },
+                "required": ["username", "fullname", "cid", "pcid", "text", "time"]
+            }
+        },
+        "topic": {
+            "type": ["string", "null"]
+        },
+        "tid": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+        },
+        "minmark": {
+            "type": "number"
+        },
+        "maxmark": {
+            "type": "number"
+        }
+    },
+    "required": ["comments", "topic", "tid", "minmark", "maxmark"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="comments">
+            <attribute name="topic"> <!-- topic name -->
+                <data type="string">
+                    <param name="maxLength">100</param>
+                </data>
+            </attribute>
+            <attribute name="tid"> <!-- topic identifier -->
+                <data type="string">
+                    <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                </data>
+            </attribute>
+            <attribute name="minmark"> <!-- minimum mark -->
+                <data type="double" />
+            </attribute>
+            <attribute name="maxmark"> <!-- maximum mark -->
+                <data type="double" />
+            </attribute>
+            <zeroOrMore>
+                <element name="comment"> <!-- node of the comment -->
+                    <element name="username"> <!-- username -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z\d_]{3,20}</param>
+                        </data>
+                    </element>
+                    <element name="fullname"> <!-- full name of the user -->
+                        <data type="string">
+                            <param name="maxLength">100</param>
+                        </data>
+                    </element>
+                    <element name="cid"> <!-- identifier of the comment -->
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
+                    </element>
+                    <choice> <!-- identifier of the parental comment -->
+                        <element name="pcid">
+                            <data type="string">
+                                <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                            </data>
+                        </element>
+                        <element name="pcid">
+                            <data type="string">
+                                <param name="length">0</param>
+                            </data>
+                        </element>
+                    </choice>
+                    <element name="text"> <!-- text of the comment -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">1024</param>
+                        </data>
+                    </element>
+                    <element name="time"> <!-- date and time of the comment creation -->
+                        <data type="string">
+                            <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum_mark,
+    'maxmark' => maximum_mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
+** **
+
 **```string / DOMDocument / bool getComments(string $topicId, int $rpp = 20)```**
 
 **Description**  
