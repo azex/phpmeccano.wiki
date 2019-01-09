@@ -709,7 +709,8 @@ Reads and returns information about the comment.
 *```userId```* - identifier of the user who owns the comment.  
 
 **Return values**  
-In case of success returns information about the comment as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns information about the comment as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -762,7 +763,7 @@ XML structure is described by the following schema RELAX NG:
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                 </data>
             </element>
-            <element name="fullname"> <!-- full anem of the user -->
+            <element name="fullname"> <!-- full name of the user -->
                 <data type="string">
                     <param name="maxLength">100</param>
                 </data>
@@ -781,6 +782,18 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'uid' => 'user identifier', 
+    'username' => 'username', 
+    'fullname' => 'full name of the user', 
+    'cid' => 'identifier of the comment', 
+    'text' => 'text of the comment'
+)
 ```
 
 ** **
