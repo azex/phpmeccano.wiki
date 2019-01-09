@@ -547,7 +547,8 @@ Reads and returns comment of defined topic and following before the comment with
 *```maxMark```* - maximum mark.
 
 **Return values**  
-In case of success returns comments of the defined topic as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns comments of the defined topic as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -657,6 +658,28 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'maxmark' => maximum_mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
