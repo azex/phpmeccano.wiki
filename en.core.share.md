@@ -41,7 +41,8 @@ Returns list of the user circles.
 *```userId```* - user identifier.
 
 **Return values**  
-In case of success returns list of the user circles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of the user circles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -79,13 +80,13 @@ XML structure is described by the following schema RELAX NG:
     <start>
         <element name="circles">
             <zeroOrMore>
-                <element name="circle"> <!-- node of circle's contacts -->
-                    <attribute name="id"> <!-- identifier of circle's contacts -->
+                <element name="circle"> <!-- node of contact circle -->
+                    <attribute name="id"> <!-- identifier of contact circle -->
                         <data type="string">
                             <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
                         </data>
                     </attribute>
-                    <attribute name="name"> <!-- name of circle's contacts -->
+                    <attribute name="name"> <!-- name of contact circle -->
                         <data type="string">
                             <param name="minLength">1</param>
                             <param name="maxLength">50</param>
@@ -96,6 +97,19 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => 'identifier of contact circle',
+        'name' => 'name of contact circle'
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
