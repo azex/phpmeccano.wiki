@@ -154,7 +154,8 @@ Returns list of users from circle of contacts.
 *```circleId```* - identifier (GUID) of the circle.
 
 **Return values**  
-In case of success returns list of users from circle of contacts as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of users from circle of contacts as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -241,6 +242,24 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'cid' => 'identifier of the circle',
+    'cname' => 'name of the circle',
+    'contacts' => array(
+        array(
+            'id' => 'identifier of the contact',
+            'username' => 'name of the contact',
+            'fullname' => 'full name of the contact'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
