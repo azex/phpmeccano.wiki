@@ -694,7 +694,8 @@ Returns list of files which are attached to the message.
 *```msgId```* - message identifier (GUID).
 
 **Return values**  
-In case of success returns list of files which are attached to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of files which are attached to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -728,7 +729,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$"
+                        "pattern": "^[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})\/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})$"
                     }
                 },
                 "required": ["id", "title", "filename", "mime"]
@@ -774,7 +775,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- file MIME-type -->
                         <data type="string">
-                            <param name="pattern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>
+                            <param name="pattern">[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})</param>
                         </data>
                     </element>
                 </element>
@@ -782,6 +783,24 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'msgid' => '',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'mime' => 'file MIME-type'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
