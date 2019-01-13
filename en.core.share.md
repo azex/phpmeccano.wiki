@@ -815,7 +815,8 @@ Returns data about access rights to the file.
 *```userId```* - identifier of the user who owns the file.
 
 **Return values**  
-In case of success returns data about access rights to the file as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns data about access rights to the file as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -937,6 +938,23 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+   'fileId' => 'file identifier',
+    'circles' => array(
+        array(
+            'id' => 'identifier of a circle',
+            'name' => 'name of a circle',
+            'access' => value_of_access_to_the_file
+        ),
+        array(...),
+        ...
+    ) 
+)
 ```
 
 ** **
