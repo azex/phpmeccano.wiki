@@ -560,7 +560,8 @@ Returns message data.
 *```msgId```* - message identifier (GUID).
 
 **Return values**
-In case of success returns message data as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns message data as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -658,7 +659,7 @@ XML structure is described by the following schema RELAX NG:
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                 </data>
             </element>
-            <element name="fullname"> <!-- fulle name of the user who created the message -->
+            <element name="fullname"> <!-- full name of the user who created the message -->
                 <data type="string">
                     <param name="maxLength">100</param>
                 </data>
@@ -666,6 +667,20 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'id' => 'message identifier',
+    'source' => 'identifier of the source message',
+    'title' => 'title of a message',
+    'text' => 'text of a message',
+    'time' => 'time of the message creation',
+    'username' => 'username who created the message',
+    'fullname' => 'full name of the user who created the message'
+)
 ```
 
 ** **
