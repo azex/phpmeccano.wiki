@@ -340,6 +340,143 @@ array(
 
 ** **
 
+**```string / DOMDocument / array / bool getFileInfo($fileId)```**
+
+**Описание**  
+Возвращает информацию о файле.
+
+**Принимаемые значения**  
+*```fileId```* - идентификатор файла (GUID).  
+
+**Возвращаемые значения**  
+В случае успеха возвращает информацию о файле в виде объекта ```DOMDocument```, строки в формате JSON, либо массива ,иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+        },
+        "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_]{3,20}$"
+        },
+        "fullname": {
+            "type": ["string", "null"],
+            "maxLength": 100
+        },
+        "title": {
+            "type": ["string", "null"],
+            "maxLength": 255
+        },
+        "filename": {
+            "type": "string",
+            "maxLength": 255
+        },
+        "comment": {
+            "type": ["string", "null"],
+            "maxLength": 1024
+        },
+        "mime": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})\/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})$"
+        },
+        "size": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "time": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        }
+    },
+    "required": ["id", "username", "fullname", "title", "filename", "comment", "mime", "size", "time"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="fileinfo">
+            <attribute name="id"> <!-- идентификатор файла -->
+                <data type="string">
+                    <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                </data>
+            </attribute>
+            <element name="username"> <!-- имя пользователя, загрузившего файл -->
+                <data type="string">
+                    <param name="pattern">[a-zA-Z\d_]{3,20}</param>
+                </data>
+            </element>
+            <element name="fullname"> <!-- полное имя пользователя, загрузившего файл -->
+                <data type="string">
+                    <param name="maxLength">100</param>
+                </data>
+            </element>
+            <element name="title"> <!-- заголовок файла -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="filename"> <!-- имя файла  -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="comment"> <!-- комментарий к файлу -->
+                <data type="string">
+                    <param name="maxLength">1024</param>
+                </data>
+            </element>
+            <element name="mime"> <!-- mime тип файла -->
+                <data type="string">
+                    <param name="pattern">[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})</param>
+                </data>
+            </element>
+            <element name="size"> <!-- размер файла в байтах -->
+                <data type="positiveInteger" />
+            </element>
+            <element name="time"> <!-- время выгрузки файла -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'id' => 'идентификатор файла',
+    'username' => 'имя пользователя, загрузившего файл',
+    'fullname' => 'полное имя пользователя, загрузившего файл',
+    'title' => 'заголовок файла',
+    'filename' => 'имя файла',
+    'comment' => 'комментарий к файлу',
+    'mime' => 'mime тип файла',
+    'size' => размер_файла_в_байтах,
+    'time' => 'время выгрузки файла',
+)
+```
+
+** **
+
 **```bool getFile(string $fileId, string $contDisp = 'inline')```**
 
 **Описание**  

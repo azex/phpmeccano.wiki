@@ -340,6 +340,143 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
+**```string / DOMDocument / array / bool getFileInfo($fileId)```**
+
+**Description**  
+Returns information about the file.
+
+**Parameters**  
+*```fileId```* - file identifier (GUID).  
+
+**Return values**  
+In case of success returns information about the file as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+        },
+        "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_]{3,20}$"
+        },
+        "fullname": {
+            "type": ["string", "null"],
+            "maxLength": 100
+        },
+        "title": {
+            "type": ["string", "null"],
+            "maxLength": 255
+        },
+        "filename": {
+            "type": "string",
+            "maxLength": 255
+        },
+        "comment": {
+            "type": ["string", "null"],
+            "maxLength": 1024
+        },
+        "mime": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})\/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})$"
+        },
+        "size": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "time": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        }
+    },
+    "required": ["id", "username", "fullname", "title", "filename", "comment", "mime", "size", "time"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="fileinfo">
+            <attribute name="id"> <!-- file identifier -->
+                <data type="string">
+                    <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                </data>
+            </attribute>
+            <element name="username"> <!-- username of the user who uploaded the file -->
+                <data type="string">
+                    <param name="pattern">[a-zA-Z\d_]{3,20}</param>
+                </data>
+            </element>
+            <element name="fullname"> <!-- full name of the user who uploaded the file -->
+                <data type="string">
+                    <param name="maxLength">100</param>
+                </data>
+            </element>
+            <element name="title"> <!-- title of the file -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="filename"> <!-- file name  -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="comment"> <!-- comment of the file -->
+                <data type="string">
+                    <param name="maxLength">1024</param>
+                </data>
+            </element>
+            <element name="mime"> <!-- mime type of the file -->
+                <data type="string">
+                    <param name="pattern">[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})</param>
+                </data>
+            </element>
+            <element name="size"> <!-- size of the file in bytes -->
+                <data type="positiveInteger" />
+            </element>
+            <element name="time"> <!-- time when the file was uploaded -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'id' => 'file identifier',
+    'username' => 'username of the user',
+    'fullname' => 'full name of the user',
+    'title' => 'file title',
+    'filename' => 'file name',
+    'comment' => 'comment of the file',
+    'mime' => 'mime type of the file',
+    'size' => file_size_in_bytes,
+    'time' => 'time when the file was uploaded',
+)
+```
+
+** **
+
 **```bool getFile(string $fileId, string $contDisp = 'inline')```**
 
 **Description**  
