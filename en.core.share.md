@@ -969,7 +969,8 @@ Returns data about access rights to the message.
 *```userId```* - identifier of the user who owns the message.
 
 **Return values**  
-In case of success returns data about access rights to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns data about access rights to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1091,6 +1092,23 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'msgId' => 'message identifier',
+    'circles' => array(
+        array(
+            'id' => 'identifier of a circle',
+            'name' => 'name of a circle',
+            'access' => value_of_access_to_the_message
+        ),
+        array(...),
+        ...
+    ) 
+)
 ```
 
 ** **
