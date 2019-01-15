@@ -1723,7 +1723,8 @@ Returns stripe of user messages following before the message with maximum mark.
 *```maxMark```* - maximim mark.
 
 **Return values**  
-In case of success returns stripe of user messages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user messages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1854,6 +1855,28 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => 'user identifier',
+    'fullname' => 'full name of the user',,
+    'messages' => array(
+        array(
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'maxmark' => maximum.mark
+)
 ```
 
 ** **
