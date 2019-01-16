@@ -471,7 +471,7 @@ array(
     'comment' => 'comment of the file',
     'mime' => 'mime type of the file',
     'size' => file_size_in_bytes,
-    'time' => 'time when the file was uploaded',
+    'time' => 'time when the file was uploaded'
 )
 ```
 
@@ -1909,7 +1909,8 @@ Returns a page with file of the user.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns files of the user as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns files of the user as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1955,7 +1956,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})\/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2023,8 +2024,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})/[a-z0-9]{1,63}([-.+]{1}[a-z0-9]{1,63}|[a-z0-9]{0,64})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -2040,6 +2040,29 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => 'user identifier',
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
