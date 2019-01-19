@@ -2260,7 +2260,8 @@ Returns stripe of user files following after the file with minimum mark.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of user files as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user files as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2396,6 +2397,30 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => 'user identifier',
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
+)
 ```
 
 ** **
