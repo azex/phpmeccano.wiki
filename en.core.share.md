@@ -2124,7 +2124,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2204,8 +2204,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -2307,7 +2306,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2381,8 +2380,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -2458,7 +2456,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2532,8 +2530,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
