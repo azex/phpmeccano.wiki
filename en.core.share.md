@@ -2952,7 +2952,8 @@ Returns stripe of messages published by contacts of the user for him and followi
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3083,6 +3084,28 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
+)
 ```
 
 ** **
