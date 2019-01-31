@@ -3320,6 +3320,7 @@ Reads and returns information about the comment.
 
 **Return values**  
 In case of success returns information about the comment as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3391,6 +3392,18 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'uid' => 'user identifier', 
+    'username' => 'username', 
+    'fullname' => 'full name of the user', 
+    'cid' => 'identifier of the comment', 
+    'text' => 'text of the comment'
+)
 ```
 
 ** **
