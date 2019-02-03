@@ -3774,7 +3774,8 @@ Reads and returns stripe of comments to the message and following after the comm
 *```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns stripe of comments to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of comments to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3884,6 +3885,28 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum_mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
