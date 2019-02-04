@@ -3573,8 +3573,8 @@ Array structure has a view like:
 array(
     'topic' => 'topic name',
     'tid' => 'topic identifier',
-    'minmark' => minimum_mark,
-    'maxmark' => maximum_mark,
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark,
     'comments' => array(
         array(
             'username' => 'username',
@@ -3744,8 +3744,8 @@ Array structure has a view like:
 array(
     'topic' => 'topic name',
     'tid' => 'topic identifier',
-    'minmark' => minimum_mark,
-    'maxmark' => maximum_mark,
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark,
     'comments' => array(
         array(
             'username' => 'username',
@@ -3893,7 +3893,7 @@ Array structure has a view like:
 array(
     'topic' => 'topic name',
     'tid' => 'topic identifier',
-    'minmark' => minimum_mark,
+    'minmark' => minimum.mark,
     'comments' => array(
         array(
             'username' => 'username',
@@ -4040,7 +4040,7 @@ Array structure has a view like:
 array(
     'topic' => 'topic name',
     'tid' => 'topic identifier',
-    'maxmark' => maximum_mark,
+    'maxmark' => maximum.mark,
     'comments' => array(
         array(
             'username' => 'username',
