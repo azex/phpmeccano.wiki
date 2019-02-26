@@ -477,17 +477,23 @@ array(
 
 ** **
 
-**```bool getFile(string $fileId, string $contDisp = 'inline')```**
+**```bool getFile(string $fileId, string $disp = 'inline', bool $nocache = FALSE)```**
 
 **Description**  
 Checks rights to access and returns file with *mod_xsendfile* (for *Apache2*), *X-Accel-Redirect* (for *NGINX*) or *X-LIGHTTPD-send-file* (for *lighttpd*).
 
 **Parameters**  
 *```fileId```* - file identifier (GUID).  
-*```contDisp```* - may receive values ```'inline'``` and ```'attachment'```. Specifies value of title Content-Disposition.
+*```disp```* - may receive values ```'inline'``` and ```'attachment'```. Specifies value of title Content-Disposition.  Value ```'inline'``` means that content should be displayed inside the browser page. Value ```'attachment'``` means that content should be downloaded, most browsers provide 'Save as' dialog for this.  
+*```nocache```* - a flag indicating the browser that it shouldn't cache recieved file, if value is ```TRUE``. If value is ```FALSE``` tha browser should to cache recieved file.
 
 **Return values**  
-Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+Returns requared file in case of success. Otherwise returns a page with one of the following HTTP statuses:  
+```400 Not Found```, if the file isn't found;  
+```403 Forbidden```, if the access is denied;  
+```501 Not Implemented```, if the method is executed under unsupported web server;  
+```503 Service Unavailable```, if there is some error on the server.  
+Returns ```FALSE``` in case of executing not under the web server.
 
 ** **
 
