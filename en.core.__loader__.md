@@ -53,3 +53,25 @@ Intended for inserting code of CSS libraries into the body ofHTML documents by s
 In case of success, code of the library as a string.  
 ```NULL```, if received parameters contain sequence of symbols ```../```.  
 ```FALSE```, if specified library is not found or if it is read-restricted.
+
+** **
+
+**```bool loadDOC($doc, $plugin = "core", $disp = "inline", $nocache = FALSE)```**
+
+**Description**  
+Intended for returning of file by using of *mod_xsendfile* (for *Apache2*), *X-Accel-Redirect* (for *NGINX*) or *X-LIGHTTPD-send-file* (for *lighttpd*) by specified names of plug-in and file.
+
+**Parameters**  
+*```doc```* - file name, including extension. The sequence of symbols ```../``` is not allowed.  
+*```plugin```* - plug-in name. The sequence of symbols ```../``` is not allowed.  
+*```disp```* - may receive values ```'inline'``` and ```'attachment'```. Specifies value of title Content-Disposition.  Value ```'inline'``` means that content should be displayed inside the browser page. Value ```'attachment'``` means that content should be downloaded, most browsers provide 'Save as' dialog for this.  
+*```nocache```* - a flag indicating the browser that it shouldn't cache recieved file, if value is ```TRUE```. If value is ```FALSE``` tha browser should to cache recieved file.
+
+**Return values**  
+Returns requared file in case of success. Otherwise returns a page with one of the following HTTP statuses:  
+```400 Bad Request```, if incoming parameters are incorrect;  
+```403 Forbidden```, if the access is denied;  
+```404 Not Found```, if the file isn't found;  
+```501 Not Implemented```, if the method is executed under unsupported web server;  
+```503 Service Unavailable```, if there is some error on the server.  
+Returns ```FALSE``` in case of executing not under the web server.
