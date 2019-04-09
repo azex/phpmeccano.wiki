@@ -75,3 +75,13 @@ Returns requared file in case of success. Otherwise returns a page with one of t
 ```501 Not Implemented```, if the method is executed under unsupported web server;  
 ```503 Service Unavailable```, if there is some error on the server.  
 Returns ```FALSE``` in case of executing not under the web server.
+
+** **
+
+**```bool mntc()```**
+
+**Description**  
+It replaces required page by the maintenance mode stub-page of the web service. The function should be inserted into the first lines of the code. See description of the module *[Maintenance](en.core.maintenance)* to get additional information about maintenance mode management.
+
+**Return values**  
+Inserts the stub-page at enabled maintenance mode. Returns ```FALSE``` at disabled maintenance mode.
