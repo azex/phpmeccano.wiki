@@ -56,7 +56,7 @@ In case of success, code of the library as a string.
 
 ** **
 
-**```bool loadDOC($doc, $plugin = "core", $disp = "inline", $nocache = FALSE)```**
+**```bool loadDOC(string $doc, string $plugin = "core", string $disp = "inline", bool $nocache = FALSE)```**
 
 **Description**  
 Intended for returning of file by using of *mod_xsendfile* (for *Apache2*), *X-Accel-Redirect* (for *NGINX*) or *X-LIGHTTPD-send-file* (for *lighttpd*) by specified names of plug-in and file.
@@ -81,7 +81,7 @@ Returns ```FALSE``` in case of executing not under the web server.
 **```bool mntc()```**
 
 **Description**  
-It replaces required page by the maintenance mode stub-page of the web service. The function should be inserted into the first lines of the code. See description of the module *[Maintenance](en.core.maintenance)* to get additional information about maintenance mode management.
+It replaces required page by the maintenance mode stub-page of the web service. The function should be inserted into the first lines of the code. See description of the module *[maintenance.php](en.core.maintenance)* to get additional information about maintenance mode management.
 
 **Return values**  
 Inserts the stub-page at enabled maintenance mode. Returns ```FALSE``` at disabled maintenance mode.
