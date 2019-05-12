@@ -66,3 +66,13 @@ Turns on maintenance mode.
 
 **Return values**  
 In case of success returns array ```array('enabled' => true)```, otherwise returns ```false```.
+
+** **
+
+**```bool disable()```**
+
+**Description**  
+Turns off maintenance mode.
+
+**Return values**  
+In case of success returns array ```array('enabled' => false)```, otherwise returns ```false```.
