@@ -59,7 +59,7 @@ In case of success returns ```true```, otherwise returns ```false```.
 
 ** **
 
-**```bool enable()```**
+**```array / bool enable()```**
 
 **Description**  
 Turns on maintenance mode.
@@ -69,7 +69,7 @@ In case of success returns array ```array('enabled' => true)```, otherwise retur
 
 ** **
 
-**```bool disable()```**
+**```array / bool disable()```**
 
 **Description**  
 Turns off maintenance mode.
