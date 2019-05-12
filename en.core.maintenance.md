@@ -56,3 +56,13 @@ Executes writing of maintenance mode settings.
 
 **Return values**  
 In case of success returns ```true```, otherwise returns ```false```.
+
+** **
+
+**```bool enable()```**
+
+**Description**  
+Turns on maintenance mode.
+
+**Return values**  
+In case of success returns array ```array('enabled' => true)```, otherwise returns ```false```.
