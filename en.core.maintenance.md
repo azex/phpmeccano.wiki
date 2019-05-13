@@ -76,3 +76,16 @@ Turns off maintenance mode.
 
 **Return values**  
 In case of success returns array ```array('enabled' => false)```, otherwise returns ```false```.
+
+** **
+
+**```array / bool timeout(integer $sec = 1800)```**
+
+**Description**  
+Defines in second an estimated time of maintenance mode end. This value is used inside ```Retry-After``` header of the stub-page. If ```startpoint``` property is greater than 0, then date inside ```Retry-After``` header is specified by sum of properties values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` property value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` property.
+
+**Parameters**  
+*```sec```* - a timeout, defined in seconds.
+
+**Return values**  
+In case of success returns array like ```array('timeout' => defined_seconds)```, otherwise returns ```false```.
