@@ -4,7 +4,12 @@
 
 ### General description ###
 
-Includes class ```Maintenance```, that is purposed to manage the maintenance mode.
+Includes class ```Maintenance```, that is purposed to manage the maintenance mode. Methods of the class manage writing of the settings into the file which is stored be the address ```MECCANO_SERVICE_PAGES.'/maintenance.json'```. The settings are stored in the JSON format. Parameters of the settings are associated to the following keys:  
+* ```enabled``` - a boolean expression, the current status of maintenance mode. If value is ```true```, maintenance mode is turned on, if value is ```false``` then turned off.  
+* ```prmsg``` - a string, the primary message to be displayed on the stub-page.  
+* ```secmsg``` - a string, the secondary message to be displayed on the stub-page in case if defined timeout is expired but maintenance mode still isn't turned off. If value of ```startpoint``` parameter is defined as 0, then secondary message never displays on the stub-page.  
+* ```startpoint``` - an integer, the starting point of timeout defined in seconds past from beginning of Unix Epoch (January 1 1970 00:00:00 GMT). If value of ```startpoint``` is less than real current time value by GMT, or isn't defined to 0, then maintenance mode isn't turned off even if ```enabled``` parameter is ```true```.  
+* ```timeout``` - an integer, the estimated time of maintenance mode end defined in seconds. This value is used inside ```Retry-After``` header of the stub-page. If ```startpoint``` parameter is greater than 0, then date inside ```Retry-After``` header is specified by sum of parameters values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` parameter value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` parameter.
 
 ### Methods of class ```Maintenance``` *(class ```Maintenance``` extends ```ServiceMethods```)* ###
 
