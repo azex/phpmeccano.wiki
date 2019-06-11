@@ -52,12 +52,7 @@ Returns ```false``` in case of failure.
 Executes writing of maintenance mode settings.
 
 **Parameters**  
-*```conf```* - an object with maintenance mode settings. The object with maintenance mode settings must contain the following properties:  
-* ***```enabled```*** - a current status of maintenance mode. If value is ```true```, maintenance mode is turned on, if value is ```false``` then turned off.  
-* ***```prmsg```*** - a primary message to be displayed on the stub-page.  
-* ***```secmsg```*** - a secondary message to be displayed on the stub-page in case if defined timeout is expired but maintenance mode still isn't turned off. If value of ```startpoint``` property is defined as 0, then secondary message never displays on the stub-page.  
-* ***```startpoint```*** - a starting point of timeout defined in seconds past from beginning of Unix Epoch (January 1 1970 00:00:00 GMT). If value of ```startpoint``` is less than real current time value by GMT, or isn't defined to 0, then maintenance mode isn't turned off even if ```enabled``` property is ```true```.  
-* ***```timeout```*** - an estimated time of maintenance mode end defined in seconds. This value is used inside ```Retry-After``` header of the stub-page. If ```startpoint``` property is greater than 0, then date inside ```Retry-After``` header is specified by sum of properties values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` property value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` property.
+*```conf```* - an object with maintenance mode settings. The object with maintenance mode settings must contain the following properties: ```enabled```, ```prmsg```, ```secmsg```, ```startpoint```, ```timeout```. The names of the object properties match with the names of the settings parameters and fully analogous them by the matter.
 
 **Return values**  
 In case of success returns ```true```, otherwise returns ```false```.
