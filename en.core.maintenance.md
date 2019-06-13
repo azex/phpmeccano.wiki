@@ -79,6 +79,19 @@ In case of success returns array ```array('enabled' => false)```, otherwise retu
 
 ** **
 
+**```array / bool prmsg(string $msg = 'The site is under maintenance')```**
+
+**Description**  
+Defines primary message to be displayed on the stub-page.
+
+**Parameters**  
+*```msg```* - a string with the primary message.
+
+**Return values**  
+In case of success returns array like ```array('[prmsg]' => 'primary message')```, otherwise returns ```false```.
+
+** **
+
 **```array / bool startpoint(integer $sec = 0);```**
 
 **Description**  
