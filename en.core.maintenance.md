@@ -6,10 +6,10 @@
 
 Includes class ```Maintenance```, that is purposed to manage the maintenance mode. Methods of the class manage writing of the settings into the file which is stored be the address ```MECCANO_SERVICE_PAGES.'/maintenance.json'```. The settings are stored in the JSON format. Parameters of the settings are associated to the following keys:  
 * ```enabled``` - a boolean expression, the current status of maintenance mode. If value is ```true```, maintenance mode is turned on, if value is ```false``` then turned off.  
-* ```prmsg``` - a string, the primary message to be displayed on the stub-page.  
-* ```secmsg``` - a string, the secondary message to be displayed on the stub-page in case if defined timeout is expired but maintenance mode still isn't turned off. If value of ```startpoint``` parameter is defined as 0, then secondary message never displays on the stub-page.  
-* ```startpoint``` - an integer, the starting point of timeout defined in seconds past from beginning of Unix Epoch (January 1 1970 00:00:00 GMT). If value of ```startpoint``` is less than real current time value by GMT, or isn't defined to 0, then maintenance mode isn't turned off even if ```enabled``` parameter is ```true```.  
-* ```timeout``` - an integer, the estimated time of maintenance mode end defined in seconds. This value is used inside ```Retry-After``` header of the stub-page. If ```startpoint``` parameter is greater than 0, then date inside ```Retry-After``` header is specified by sum of parameters values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` parameter value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` parameter.
+* ```prmsg``` - a string, a primary message to be displayed on the stub-page.  
+* ```secmsg``` - a string, a secondary message to be displayed on the stub-page in case if defined timeout is expired but maintenance mode still isn't turned off. If value of ```startpoint``` parameter is defined as 0, then secondary message never displays on the stub-page.  
+* ```startpoint``` - an integer, a starting point of timeout defined in seconds past from beginning of Unix Epoch (January 1 1970 00:00:00 GMT). If value of ```startpoint``` is greater than real current time value by GMT, or isn't defined to 0, then maintenance mode isn't turned off even if ```enabled``` parameter is ```true```.  
+* ```timeout``` - an integer, an estimated time of maintenance mode end defined in seconds. This value is used inside ```Retry-After``` header of the stub-page. If ```startpoint``` parameter is greater than 0, then date inside ```Retry-After``` header is specified by sum of parameters values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` parameter value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` parameter.
 
 ### Methods of class ```Maintenance``` *(class ```Maintenance``` extends ```ServiceMethods```)* ###
 
@@ -79,13 +79,26 @@ In case of success returns array ```array('enabled' => false)```, otherwise retu
 
 ** **
 
+**```array / bool startpoint(integer $sec = 0);```**
+
+**Description**  
+Defines a starting point of timeout defined in seconds past from beginning of Unix Epoch (January 1 1970 00:00:00 GMT).
+
+**Parameters**  
+*```sec```* - a starting point, defined in seconds. If value of ```startpoint``` is greater than real current time value by GMT, or isn't defined to 0, then maintenance mode isn't turned off even if ```enabled``` parameter is ```true```.
+
+**Return values**  
+In case of success returns array like ```array('startpoint' => defined_seconds)```, otherwise returns ```false```.
+
+** **
+
 **```array / bool timeout(integer $sec = 1800)```**
 
 **Description**  
 Defines in second an estimated time of maintenance mode end. This value is used inside ```Retry-After``` header of the stub-page.
 
 **Parameters**  
-*```sec```* - a timeout, defined in seconds.
+*```sec```* - a timeout, defined in seconds. If ```startpoint``` parameter is greater than 0, then date inside ```Retry-After``` header is specified by sum of parameters values ```startpoint + timeout``` formatted as *```"<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT"```*. If ```startpoint``` parameter value is defined to 0, then date inside ```Retry-After``` header is specified in seconds defined in  ```timeout``` parameter.
 
 **Return values**  
 In case of success returns array like ```array('timeout' => defined_seconds)```, otherwise returns ```false```.
