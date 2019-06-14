@@ -128,3 +128,13 @@ Defines in second an estimated time of maintenance mode end. This value is used 
 
 **Return values**  
 In case of success returns array like ```array('timeout' => defined_seconds)```, otherwise returns ```false```.
+
+** **
+
+**```array / bool reset()```**
+
+**Description**  
+Resets the settings of the maintenance mode to the values by default. Along with it doesn't change value of parameter ```enabled``` of the maintenance mode settings.
+
+**Return values**  
+In case of success returns array like ```array('enabled' => bool, 'prmsg' => 'The site is under maintenance', 'secmsg' => 'We will be back soon', 'timeout' => 1800, 'startpoint' => 0)```, otherwise returns ```false```.
