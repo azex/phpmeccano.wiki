@@ -48,7 +48,8 @@ In case of success the following session variables are created:
 *```'core_auth_usi'```* - uniqie session identifier in the database;  
 *```'core_auth_password'```* - password identifier in the database;  
 *```'core_auth_ip'```* - user IP in the moment of authentication pass;  
-*```'core_auth_uagent'```* - user-agent of browser in the moment of authentication pass.
+*```'core_auth_uagent'```* - user-agent of browser in the moment of authentication pass;  
+*```'core_auth_2fa_swap'```* - a key to buffer with session variables.
 
 ** **
 

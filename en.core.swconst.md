@@ -170,6 +170,16 @@ User-agent of the user browser which is used while passing of authentication. It
 **Value**  
 ```'core_auth_uagent'```
 
+** **
+
+**```string AUTH_2FA_SWAP```**
+
+**Description**  
+While passing two-factor authentication: a key to buffer with session variables, it is equal to password value of authentication second step.
+
+**Value**  
+```'core_auth_2fa_swap'```
+
 ### Keys of cookie values ###
 
 **```string COOKIE_UNIQUE_SESSION_ID```**
