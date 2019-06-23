@@ -1226,6 +1226,20 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
+**```bool disable2FA(string $passwId, int $userId)```**
+
+**Description**  
+Disables two-factor authentication for specified user password.
+
+**Parameters**  
+*```passwId```* - password identifier.  
+*```userId```* - user identifier.  
+
+**Return values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+** **
+
 **```void outputFormat(string $output = 'xml')```**
 
 **Description**  
