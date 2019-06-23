@@ -805,7 +805,7 @@ array(
 
 ** **
 
-**```bool delPassword(int $passwId, int $userId, bool $log = TRUE)```**
+**```bool delPassword(string $passwId, int $userId, bool $log = TRUE)```**
 
 **Описание**  
 Удаляет вторичный пароль пользователя.
@@ -820,7 +820,7 @@ array(
 
 ** **
 
-**```bool setPassword(int $passwId, int $userId, string $password, bool $log = TRUE)```**
+**```bool setPassword(string $passwId, int $userId, string $password, bool $log = TRUE)```**
 
 **Описание**  
 Задает новое значение пароля пользователя.
@@ -881,7 +881,7 @@ array(
 
 ** **
 
-**```bool changePassword(int $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
+**```bool changePassword(string $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
 
 **Описание**  
 Меняет старый пароль пользователя на новый.
@@ -1203,6 +1203,20 @@ array(
 **Принимаемые значения**  
 *```userId```* - идентификатор пользователя.  
 *```code```* - код задаваемого языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.  
+
+**Возвращаемые значения**  
+В случае успеха возвращает ```TRUE```, иначе ```FALSE```.
+
+** **
+
+**```bool enable2FA(string $passwId, int $userId)```**
+
+**Описание**  
+Включает двухфакторную аутентификацию для указанного пароля пользователя.
+
+**Принимаемые значения**  
+*```passwId```* - идентификатор пароля.  
+*```userId```* - идентификатор пользователя.  
 
 **Возвращаемые значения**  
 В случае успеха возвращает ```TRUE```, иначе ```FALSE```.

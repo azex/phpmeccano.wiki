@@ -809,7 +809,7 @@ Identifier of created password. In case of failure returns ```FALSE```.
 
 ** **
 
-**```bool delPassword(int $passwId, int $userId, bool $log = TRUE)```**
+**```bool delPassword(string $passwId, int $userId, bool $log = TRUE)```**
 
 **Description**  
 Removes secondary password of the user.
@@ -823,7 +823,7 @@ Removes secondary password of the user.
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 
-**```bool setPassword(int $passwId, int $userId, string $password, bool $log = TRUE)```**
+**```bool setPassword(string $passwId, int $userId, string $password, bool $log = TRUE)```**
 
 **Description**  
 Set new value of the user password.
@@ -884,7 +884,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```bool changePassword(int $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
+**```bool changePassword(string $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
 
 **Description**  
 Changes an old user password to new.
@@ -1206,6 +1206,20 @@ Sets preferred language of the user.
 **Parameters**  
 *```userId```* - user identifier.  
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
+
+**Return values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+** **
+
+**```bool enable2FA(string $passwId, int $userId)```**
+
+**Description**  
+Enables two-factor authentication for specified user password.
+
+**Parameters**  
+*```passwId```* - password identifier.  
+*```userId```* - user identifier.  
 
 **Return values**  
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
