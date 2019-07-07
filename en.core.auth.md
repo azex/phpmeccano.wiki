@@ -23,7 +23,7 @@ Sets a connection to database.
 **```bool userLogin(string $username, string $password, bool $useCookie = TRUE, string $cookieTime = 'month', bool $log = TRUE, bool $blockBrute = FALSE, $cleanSessions = TRUE)```**
 
 **Description**  
-Passes user authentication.
+It can executes process of the ordinary authentication or the first step of the two-factor authentication of the user. The type of the used authentication depends on the settings of the specific used password.
 
 **Parameters**  
 *```username```* - username, a string of 3-20 characters length. Allowed letters of English ABC upper and lower case, numbers and underline symbol.  
@@ -32,7 +32,36 @@ Passes user authentication.
 *```useCookie```* - a flag to create cookie for the next time authentication.  
 *```cookieTime```* - a parameter that sets storage time of cookie. Allowed values ```'hour'```, ```'day'```, ```'week'```, ```'two-weeks'```, ```'mounth'```, ```'half-year'``` и ```'year'```. If parameter is set incorrectly, then cookie won't be stored.  
 *```blockBrute```* - a flag to temporarily block authentication of user by password after some attempts of input of incorrect passwords to prevent password brute force. ```TRUE``` - protection is used, ```FALSE``` - protection is not used.  
-*```cleanSessions```* - a flag to clean all expired sessions of the user. ```TRUE``` - all expired sessions of the user are deleted, ```FALSE``` - aren't deleted, expired sessions are still kept in the database.
+*```cleanSessions```* - a flag to clean all expired sessions of the user. ```TRUE``` - all expired sessions of the user are deleted, ```FALSE``` - do nothing, expired sessions are kept in the database.
+
+**Return values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+**Created session variables**  
+In case of success execution of the ordinary authentication the following session variables are created:
+
+*```'core_auth_last_time'```* - a time of last authentication pass;  
+*```'core_auth_last_ip'```* - IP of last authentication;  
+*```'core_auth_uname'```* - username;  
+*```'core_auth_userid'```* - user identifier in the database;  
+*```'core_auth_limited'```* - a flag of the authentication's type;  
+*```'core_auth_usi'```* - uniqie session identifier in the database;  
+*```'core_auth_password'```* - password identifier in the database;  
+*```'core_auth_ip'```* - user IP in the moment of authentication pass;  
+*```'core_auth_uagent'```* - user-agent of browser in the moment of authentication pass;
+
+In case of success execution of the two-factor authentication the following session variable is created:
+*```'core_auth_2fa_swap'```* - a buffer with the session variables.
+
+** **
+
+**```bool login2FA(string $code)```**
+
+**Description**  
+It executes process of two-factor user authentication.
+
+**Parameters**  
+*```code```* - 8-number code of the second step of the two-factor user authentication.
 
 **Return values**  
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
@@ -49,7 +78,6 @@ In case of success the following session variables are created:
 *```'core_auth_password'```* - password identifier in the database;  
 *```'core_auth_ip'```* - user IP in the moment of authentication pass;  
 *```'core_auth_uagent'```* - user-agent of browser in the moment of authentication pass;  
-*```'core_auth_2fa_swap'```* - a key to buffer with session variables.
 
 ** **
 
