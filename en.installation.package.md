@@ -1,16 +1,17 @@
 **[>>> Contents <<<](en.index)**
 
-# Installation package of the plug-in (version of specification 0.2) #
+# Installation package of the plug-in (version of specification 0.3) #
 
 ## Structure of the package ##
 
 Installation package of the plug-in is a simple zip-archive that includes the following folders and files:
 
-**Directories**
+**Folders**
 
-* *php* - the folder where are placed php-libraries of installed plug-in.
-* *js* - the folder where are placed javascript-libraries of installed plug-in.
-* *documents* - the folder where are placed different files related to installed plug-in, such as, pictures, videos and others.
+* *php* - the folder where are placed php-libraries of the installed plug-in.
+* *js* - the folder where are placed javascript-libraries of the installed plug-in.
+* *documents* - the folder where are placed different files related to the installed plug-in, such as, pictures, videos and others.
+* *css* - the folder where are placed css-libraries of the installed plug-in.
 
 **Files**
 
