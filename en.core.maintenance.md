@@ -88,7 +88,7 @@ Defines primary message to be displayed on the stub-page.
 *```msg```* - a string with the primary message.
 
 **Return values**  
-In case of success returns array like ```array('[prmsg]' => 'primary message')```, otherwise returns ```false```.
+In case of success returns array like ```array('prmsg' => 'primary message')```, otherwise returns ```false```.
 
 ** **
 
@@ -101,7 +101,7 @@ Defines a secondary message to be displayed on the stub-page in case if defined 
 *```msg```* - a string with the secondary message. If value of ```startpoint``` parameter is defined as 0, then secondary message never displays on the stub-page.
 
 **Return values**  
-In case of success returns array like ```array('[secmsg]' => 'secondary message')```, otherwise returns ```false```.
+In case of success returns array like ```array('secmsg' => 'secondary message')```, otherwise returns ```false```.
 
 ** **
 
