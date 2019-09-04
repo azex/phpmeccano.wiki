@@ -75,6 +75,6 @@ While active session, if the value of ```userId``` is equal to the identifier of
 Sets format output data.
 
 **Parameters**  
-*```output```* - it may get values *json* or *xml*.
+*```output```* - it may get values *json*, *xml* or *array*.
 
 **[>>> Contents <<<](en.index)**
