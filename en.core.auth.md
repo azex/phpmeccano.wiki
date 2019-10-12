@@ -26,7 +26,7 @@ Sets a connection to database.
 It can executes process of the ordinary authentication or the first step of the two-factor authentication of the user. The type of the used authentication depends on the settings of the specific used password.
 
 **Parameters**  
-*```username```* - username, a string of 3-20 characters length. Allowed letters of English ABC upper and lower case, numbers and underline symbol.  
+*```username```* - username, a string of 3-20 characters length. Allowed letters of English ABC upper and lower case, numbers and underline symbol. Or e-mail address of the user.  
 *```password```* - password, a string of 8-50 characters length. Allowed letters of English ABC upper and lower case, numbers and special characters.  
 *```log```* - a flag to record event of authentication in log.  
 *```useCookie```* - a flag to create cookie for the next time authentication.  
