@@ -81,7 +81,7 @@ Returns ```FALSE``` in case of executing not under the web server.
 **```bool mntc()```**
 
 **Description**  
-It replaces required page by the maintenance mode stub-page of the web service. The function should be inserted into the first lines of the code. See description of the module *[maintenance.php](en.core.maintenance)* to get additional information about maintenance mode management.
+It replaces a requested page by the maintenance mode stub-page of the web service. The function should be inserted into the first lines of the code. See description of the module *[maintenance.php](en.core.maintenance)* to get additional information about maintenance mode management.
 
 **Return values**  
 Inserts the stub-page at enabled maintenance mode. Returns ```FALSE``` at disabled maintenance mode.
