@@ -158,6 +158,7 @@ Folder that includes variable files, related to installed plug-ins, such as imag
 **Default value**  
 ```MECCANO_ROOT_DIR.'/documents'```
 
+** **
 
 **```MECCANO_UNPACKED_PLUGINS```**
 
