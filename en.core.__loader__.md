@@ -85,3 +85,13 @@ It replaces a requested page by the maintenance mode stub-page of the web servic
 
 **Return values**  
 Inserts the stub-page at enabled maintenance mode. Returns ```FALSE``` at disabled maintenance mode.
+
+** **
+
+**```mysqli dbLink()```**
+
+**Description**  
+The function is intended for easy getting of the database link based on parameters of configuration file ```conf.php```.
+
+**Return values**  
+A link to the database as ```mysqli``` object.
