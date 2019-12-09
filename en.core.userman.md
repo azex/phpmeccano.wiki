@@ -97,6 +97,10 @@ JSON structure is described by the following schema JSON Schema:
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "name": {
             "type": "string",
             "minLength": 1,
@@ -120,7 +124,7 @@ JSON structure is described by the following schema JSON Schema:
             "minimum": 0
         }
     },
-    "required": ["name", "description", "time", "active", "usum"]
+    "required": ["id", "name", "description", "time", "active", "usum"]
 }
 ```
 
@@ -134,6 +138,9 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="group">
+            <element name="id"> <!-- group identifier -->
+                <data type="positiveInteger" />
+            </element>
             <element name="name"> <!-- group name -->
                 <data type="string">
                     <param name="minLength">1</param>
@@ -162,6 +169,19 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'id' => group_identifier,
+    'name' => group_name,
+    'description' => group_description,
+    'time' => time_of_group_creation,
+    'active' => group_status,
+    'usum' => total_amount_of_users
+)
 ```
 
 ** **
@@ -311,6 +331,21 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => group_identifier,
+        'name' => group_name,
+        'time' => time_of_group_creation,
+        'active' => group_status
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 *```DOMDocument getAllGroups(array $orderBy = array('id'), bool $ascent = FALSE)```*
@@ -396,6 +431,21 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => group_identifier,
+        'name' => group_name,
+        'time' => time_of_group_creation,
+        'active' => group_status
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -507,6 +557,10 @@ JSON structure is described by the following schema JSON Schema:
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "username": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9_]{3,20}$"
@@ -538,7 +592,7 @@ JSON structure is described by the following schema JSON Schema:
             "maxLength": 50
         }
     },
-    "required": ["username", "fullname", "email", "time", "active", "gid", "group"]
+    "required": ["id", "username", "fullname", "email", "time", "active", "gid", "group"]
 }
 ```
 
@@ -552,6 +606,9 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="user">
+            <element name="id"> <!-- user identifier -->
+                <data type="positiveInteger" />
+            </element>
             <element name="username"> <!-- username -->
                 <data type="string">
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
@@ -592,6 +649,23 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+    'id' => user_identifier,
+    'username' => username,
+    'fullname' => full_user_name,
+    'email' => e-mail_address,
+    'time' => time_of_user_creation,
+    'active' => user_status,
+    'gid' => identifier_of_the_user_group,
+    'group' => name_of_the_user_group
+)
+)
+```
+
 ** **
 
 **```DOMDocument userPasswords(int $userId)```**
@@ -611,25 +685,34 @@ JSON structure is described by the following schema JSON Schema:
 
 {
     "$schema": "http://json-schema.org/schema#",
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-            "id": {
-                "type": "integer",
-                "minimum": 1
-            },
-            "description": {
-                "type": "string",
-                "maxLength": 30
-            },
-            "limited": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1
-            }
+    "type": "object",
+    "properties": {
+        "uid": {
+            "type": "integer",
+            "minimum": 1
         },
-        "required": ["id", "description", "limited"]
+        "passwords": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 30
+                    },
+                    "limited": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                    }
+                },
+                "required": ["id", "description", "limited"]
+            }
+        }
     }
 }
 ```
@@ -644,10 +727,15 @@ XML structure is described by the following schema RELAX NG:
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="security">
+            <attribute name="uid"> <!-- user identifier -->
+                <data type="positiveInteger" />
+            </attribute>
             <oneOrMore>
                 <element name="password"> <!-- information about password -->
                     <element name="id"> <!-- password identifier -->
-                        <data type="positiveInteger" />
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
                     </element>
                     <element name="description"> <!-- password description -->
                         <data type="string">
@@ -665,6 +753,23 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'uid' => user_identifier,
+    'passwords' => array(
+        array(
+            'id' => password_identifier,
+            'description' => password_description,
+            'limited' => password_type
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -704,7 +809,7 @@ Identifier of created password. In case of failure returns ```FALSE```.
 
 ** **
 
-**```bool delPassword(int $passwId, int $userId, bool $log = TRUE)```**
+**```bool delPassword(string $passwId, int $userId, bool $log = TRUE)```**
 
 **Description**  
 Removes secondary password of the user.
@@ -718,7 +823,7 @@ Removes secondary password of the user.
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 
-**```bool setPassword(int $passwId, int $userId, string $password, bool $log = TRUE)```**
+**```bool setPassword(string $passwId, int $userId, string $password, bool $log = TRUE)```**
 
 **Description**  
 Set new value of the user password.
@@ -779,7 +884,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```bool changePassword(int $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
+**```bool changePassword(string $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
 
 **Description**  
 Changes an old user password to new.
@@ -931,6 +1036,25 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        id' => user_identifier,
+        'username' => username,
+        'fullname' => full_user_name,
+        'email' => e-mail_address,
+        'group' => name_of_the_user_group,
+        'gid' => identifier_of_the_user_group,
+        'time' => time_of_user_creation,
+        'active' => user_status
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument getAllUsers(array $orderBy = array('id'), bool $ascent = FALSE)```**
@@ -1053,6 +1177,25 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        id' => user_identifier,
+        'username' => username,
+        'fullname' => full_user_name,
+        'email' => e-mail_address,
+        'group' => name_of_the_user_group,
+        'gid' => identifier_of_the_user_group,
+        'time' => time_of_user_creation,
+        'active' => user_status
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```bool setUserLang(int $userId, string $code = MECCANO_DEF_LANG)```**
@@ -1063,6 +1206,34 @@ Sets preferred language of the user.
 **Parameters**  
 *```userId```* - user identifier.  
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
+
+**Return values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+** **
+
+**```bool enable2FA(string $passwId, int $userId)```**
+
+**Description**  
+Enables two-factor authentication for specified user password.
+
+**Parameters**  
+*```passwId```* - password identifier.  
+*```userId```* - user identifier.  
+
+**Return values**  
+Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+
+** **
+
+**```bool disable2FA(string $passwId, int $userId)```**
+
+**Description**  
+Disables two-factor authentication for specified user password.
+
+**Parameters**  
+*```passwId```* - password identifier.  
+*```userId```* - user identifier.  
 
 **Return values**  
 Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.

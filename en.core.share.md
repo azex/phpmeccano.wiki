@@ -41,7 +41,8 @@ Returns list of the user circles.
 *```userId```* - user identifier.
 
 **Return values**  
-In case of success returns list of the user circles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of the user circles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -79,13 +80,13 @@ XML structure is described by the following schema RELAX NG:
     <start>
         <element name="circles">
             <zeroOrMore>
-                <element name="circle"> <!-- node of circle's contacts -->
-                    <attribute name="id"> <!-- identifier of circle's contacts -->
+                <element name="circle"> <!-- node of contact circle -->
+                    <attribute name="id"> <!-- identifier of contact circle -->
                         <data type="string">
                             <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
                         </data>
                     </attribute>
-                    <attribute name="name"> <!-- name of circle's contacts -->
+                    <attribute name="name"> <!-- name of contact circle -->
                         <data type="string">
                             <param name="minLength">1</param>
                             <param name="maxLength">50</param>
@@ -96,6 +97,19 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        'id' => 'identifier of contact circle',
+        'name' => 'name of contact circle'
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -140,7 +154,8 @@ Returns list of users from circle of contacts.
 *```circleId```* - identifier (GUID) of the circle.
 
 **Return values**  
-In case of success returns list of users from circle of contacts as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of users from circle of contacts as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -229,6 +244,24 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'cid' => 'identifier of the circle',
+    'cname' => 'name of the circle',
+    'contacts' => array(
+        array(
+            'id' => 'identifier of the contact',
+            'username' => 'name of the contact',
+            'fullname' => 'full name of the contact'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```bool rmFromCircle(int $userId, string $circleId, int $contactId)```**
@@ -307,17 +340,161 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```bool getFile(string $fileId, string $contDisp = 'inline')```**
+**```string / DOMDocument / array / bool getFileInfo($fileId)```**
 
 **Description**  
-Checks rights to access and returns file with *mod_xsendfile* (for *Apache2*), *X-Accel-Redirect* (for *NGINX*) or *X-LIGHTTPD-send-file* (for *lighttpd*).
+Returns information about the file.
 
 **Parameters**  
 *```fileId```* - file identifier (GUID).  
-*```contDisp```* - may receive values ```'inline'``` and ```'attachment'```. Specifies value of title Content-Disposition.
 
 **Return values**  
-Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns information about the file as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+        },
+        "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_]{3,20}$"
+        },
+        "fullname": {
+            "type": ["string", "null"],
+            "maxLength": 100
+        },
+        "title": {
+            "type": ["string", "null"],
+            "maxLength": 255
+        },
+        "filename": {
+            "type": "string",
+            "maxLength": 255
+        },
+        "comment": {
+            "type": ["string", "null"],
+            "maxLength": 1024
+        },
+        "mime": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$"
+        },
+        "size": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "time": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        }
+    },
+    "required": ["id", "username", "fullname", "title", "filename", "comment", "mime", "size", "time"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="fileinfo">
+            <attribute name="id"> <!-- file identifier -->
+                <data type="string">
+                    <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                </data>
+            </attribute>
+            <element name="username"> <!-- username of the user who uploaded the file -->
+                <data type="string">
+                    <param name="pattern">[a-zA-Z\d_]{3,20}</param>
+                </data>
+            </element>
+            <element name="fullname"> <!-- full name of the user who uploaded the file -->
+                <data type="string">
+                    <param name="maxLength">100</param>
+                </data>
+            </element>
+            <element name="title"> <!-- title of the file -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="filename"> <!-- file name  -->
+                <data type="string">
+                    <param name="maxLength">255</param>
+                </data>
+            </element>
+            <element name="comment"> <!-- comment of the file -->
+                <data type="string">
+                    <param name="maxLength">1024</param>
+                </data>
+            </element>
+            <element name="mime"> <!-- mime type of the file -->
+                <data type="string">
+                    <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
+                </data>
+            </element>
+            <element name="size"> <!-- size of the file in bytes -->
+                <data type="positiveInteger" />
+            </element>
+            <element name="time"> <!-- time when the file was uploaded -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'id' => 'file identifier',
+    'username' => 'username of the user',
+    'fullname' => 'full name of the user',
+    'title' => 'file title',
+    'filename' => 'file name',
+    'comment' => 'comment of the file',
+    'mime' => 'mime type of the file',
+    'size' => file_size_in_bytes,
+    'time' => 'time when the file was uploaded'
+)
+```
+
+** **
+
+**```bool getFile(string $fileId, string $disp = 'inline', bool $nocache = FALSE)```**
+
+**Description**  
+Checks access rights and returns file by using of *mod_xsendfile* (for *Apache2*), *X-Accel-Redirect* (for *NGINX*) or *X-LIGHTTPD-send-file* (for *lighttpd*).
+
+**Parameters**  
+*```fileId```* - file identifier (GUID).  
+*```disp```* - may receive values ```'inline'``` and ```'attachment'```. Specifies value of title Content-Disposition.  Value ```'inline'``` means that content should be displayed inside the browser page. Value ```'attachment'``` means that content should be downloaded, most browsers provide 'Save as' dialog for this.  
+*```nocache```* - a flag indicating the browser that it shouldn't cache recieved file, if value is ```TRUE```. If value is ```FALSE``` tha browser should to cache recieved file.
+
+**Return values**  
+Returns requared file in case of success. Otherwise returns a page with one of the following HTTP statuses:  
+```400 Bad Request```, if incoming parameters are incorrect;  
+```403 Forbidden```, if the access is denied;  
+```404 Not Found```, if the file isn't found;  
+```501 Not Implemented```, if the method is executed under unsupported web server;  
+```503 Service Unavailable```, if there is some error on the server.  
+Returns ```FALSE``` in case of executing not under the web server.
 
 ** **
 
@@ -390,7 +567,8 @@ Returns message data.
 *```msgId```* - message identifier (GUID).
 
 **Return values**
-In case of success returns message data as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns message data as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -488,7 +666,7 @@ XML structure is described by the following schema RELAX NG:
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
                 </data>
             </element>
-            <element name="fullname"> <!-- fulle name of the user who created the message -->
+            <element name="fullname"> <!-- full name of the user who created the message -->
                 <data type="string">
                     <param name="maxLength">100</param>
                 </data>
@@ -496,6 +674,20 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'id' => 'message identifier',
+    'source' => 'identifier of the source message',
+    'title' => 'title of a message',
+    'text' => 'text of a message',
+    'time' => 'time of the message creation',
+    'username' => 'username who created the message',
+    'fullname' => 'full name of the user who created the message'
+)
 ```
 
 ** **
@@ -509,7 +701,8 @@ Returns list of files which are attached to the message.
 *```msgId```* - message identifier (GUID).
 
 **Return values**  
-In case of success returns list of files which are attached to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of files which are attached to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -543,7 +736,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$"
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$"
                     }
                 },
                 "required": ["id", "title", "filename", "mime"]
@@ -589,7 +782,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- file MIME-type -->
                         <data type="string">
-                            <param name="pattern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                 </element>
@@ -597,6 +790,24 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'msgid' => '',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'mime' => 'file MIME-type'
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -611,7 +822,8 @@ Returns data about access rights to the file.
 *```userId```* - identifier of the user who owns the file.
 
 **Return values**  
-In case of success returns data about access rights to the file as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns data about access rights to the file as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -735,6 +947,23 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+   'fileId' => 'file identifier',
+    'circles' => array(
+        array(
+            'id' => 'identifier of a circle',
+            'name' => 'name of a circle',
+            'access' => value_of_access_to_the_file
+        ),
+        array(...),
+        ...
+    ) 
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool getMsgShares(string $msgId, int $userId)```**
@@ -747,7 +976,8 @@ Returns data about access rights to the message.
 *```userId```* - identifier of the user who owns the message.
 
 **Return values**  
-In case of success returns data about access rights to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns data about access rights to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -871,6 +1101,23 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'msgId' => 'message identifier',
+    'circles' => array(
+        array(
+            'id' => 'identifier of a circle',
+            'name' => 'name of a circle',
+            'access' => value_of_access_to_the_message
+        ),
+        array(...),
+        ...
+    ) 
+)
+```
+
 ** **
 
 **```bool editFile(string $fileId, int $userId, string $title, string $comment)```**
@@ -978,7 +1225,8 @@ Returns a page with messages of the user.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns user messages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns user messages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1105,6 +1353,27 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'messages' => array(
+        array(
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool msgStripe(int $userId, int $rpp = 20)```**
@@ -1117,7 +1386,8 @@ Returns stripe of user messages.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of user messages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+In case of success returns stripe of user messages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1256,6 +1526,29 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'messages' => array(
+        array(
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool appendMsgStripe(int $userId, double $minMark, int $rpp = 20)```**
@@ -1269,7 +1562,8 @@ Returns stripe of user messages following after the message with minimum mark.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of user messages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user messages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1402,6 +1696,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'messages' => array(
+        array(
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool updateMsgStripe(int $userId, double $maxMark)```**
@@ -1414,7 +1730,8 @@ Returns stripe of user messages following before the message with maximum mark.
 *```maxMark```* - maximim mark.
 
 **Return values**  
-In case of success returns stripe of user messages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user messages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1547,6 +1864,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'messages' => array(
+        array(
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```array / bool sumUserFiles(int $userId, int $rpp = 20)```**
@@ -1577,7 +1916,8 @@ Returns a page with file of the user.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns files of the user as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns files of the user as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1623,7 +1963,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -1691,8 +2031,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -1710,6 +2049,29 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool fileStripe(int $userId, int $rpp = 20)```**
@@ -1722,7 +2084,8 @@ Returns stripe of user files.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of user files as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.
+In case of success returns stripe of user files as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1768,7 +2131,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -1848,8 +2211,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -1867,6 +2229,31 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool appendFileStripe(int $userId, double $minMark, int $rpp = 20)```**
@@ -1880,7 +2267,8 @@ Returns stripe of user files following after the file with minimum mark.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of user files as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user files as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1926,7 +2314,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2000,8 +2388,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -2019,6 +2406,30 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool updateFileStripe(int $userId, double $maxMark)```**
@@ -2031,7 +2442,8 @@ Returns stripe of user files following before the file with maximum mark.
 *```maxMark```* - maximum mark.
 
 **Return values**  
-In case of success returns stripe of user files as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of user files as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.
+ 
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2077,7 +2489,7 @@ JSON structure is described by the following schema JSON Schema:
                     },
                     "mime": {
                         "type": "string",
-                        "pattern": "^[-+a-zA-z0-9]+/[-+a-zA-z0-9]+$",
+                        "pattern": "^[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})\/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})$",
                         "maxLength": 50
                     },
                     "size": {
@@ -2151,8 +2563,7 @@ XML structure is described by the following schema RELAX NG:
                     </element>
                     <element name="mime"> <!-- MIME-type of a file -->
                         <data type="string">
-                            <!--<param name="patern">[-+a-zA-z0-9]+/[-+a-zA-z0-9]+</param>-->
-                            <param name="maxLength">50</param>
+                            <param name="pattern">[a-z0-9]{1,12}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})/[a-z0-9]{1,13}([-.+]{1}[a-z0-9]{1,11}|[a-z0-9]{0,12})</param>
                         </data>
                     </element>
                     <element name="size"> <!-- file size in bytes -->
@@ -2168,6 +2579,30 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'username' => 'username',
+    'uid' => user_identifier,
+    'fullname' => 'full name of the user',
+    'files' => array(
+        array(
+            'id' => 'file identifier',
+            'title' => 'file title',
+            'filename' => 'file name',
+            'comment' => 'comment of the file',
+            'mime' => 'mime type of the file',
+            'size' => file_size_in_bytes,
+            'time' => 'time when the file was uploaded'
+        ),
+        array(...),
+        ...
+    ),
+    'maxmark' => maximum.mark
+)
 ```
 
 ** **
@@ -2200,7 +2635,8 @@ Returns a page with messages published by contacts of the user for him.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a page with messages published by contacts of the user for him as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a page with messages published by contacts of the user for him as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2316,6 +2752,25 @@ XML structure is described by the following schema RELAX NG:
     </start>
 </grammar>
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        'uid' => user_identifier,
+        'username' => 'username',
+        'fullname' => 'full name of the user',
+        'id' => 'identifier of a message',
+        'source' => 'source of a message',
+        'title' => 'title of a message',
+        'text' => 'text of a message',
+        'time' => 'time of message creation',
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool subStripe(int $userId, int $rpp = 20)```**
@@ -2328,7 +2783,8 @@ Returns stripe of messages published by contacts of the user for him.
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.. Data are displayed with taking into account of access rights.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2467,6 +2923,29 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool appendSubStripe(int $userId, double $minMark, int $rpp = 20)```**
@@ -2480,7 +2959,8 @@ Returns stripe of messages published by contacts of the user for him and followi
 *```rpp```* - desired maximum number of records per page.
 
 **Return values**  
-In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2613,6 +3093,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool updateSubStripe(int $userId, double $maxMark)```**
@@ -2625,7 +3127,8 @@ Returns stripe of messages published by contacts of the user for him and followi
 *```maxMark```* - maximum mark.
 
 **Return values**  
-In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+In case of success returns stripe of messages published by contacts of the user for him as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. Data are displayed with taking into account of access rights.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2758,6 +3261,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```string / bool createMsgComment(string $msgId, int $userId, string $comment, string $parentId = '')```**
@@ -2802,6 +3327,7 @@ Reads and returns information about the comment.
 
 **Return values**  
 In case of success returns information about the comment as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -2875,6 +3401,18 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'uid' => 'user identifier', 
+    'username' => 'username', 
+    'fullname' => 'full name of the user', 
+    'cid' => 'identifier of the comment', 
+    'text' => 'text of the comment'
+)
+```
+
 ** **
 
 **```bool eraseMsgComment(string $commentId, string $userId)```**
@@ -2891,17 +3429,17 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```string / DOMDocument / bool getMsgComments(string $msgId, int $rpp = 20)```**
+**```string / DOMDocument / bool getMsgAllComments(string $msgId)```**
 
 **Description**  
-Reads and returns stripe of comments to the message.
+Reads and returns stripe of all comments to the message.
 
 **Parameters**  
 *```msgId```* - message identifier.  
-*```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns stripe of comments to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of comments to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3036,6 +3574,200 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
+** **
+
+**```string / DOMDocument / bool getMsgComments(string $msgId, int $rpp = 20)```**
+
+**Description**  
+Reads and returns stripe of comments to the message.
+
+**Parameters**  
+*```msgId```* - message identifier.  
+*```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
+
+**Return values**  
+In case of success returns stripe of comments to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "comments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_]{3,20}$"
+                    },
+                    "fullname": {
+                        "type": ["string", "null"],
+                        "maxLength": 100
+                    },
+                    "cid": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "pcid": {
+                        "type": ["string", "null"],
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                    },
+                    "time": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+                    }
+                },
+                "required": ["username", "fullname", "cid", "pcid", "text", "time"]
+            }
+        },
+        "topic": {
+            "type": ["string", "null"]
+        },
+        "tid": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+        },
+        "minmark": {
+            "type": "number"
+        },
+        "maxmark": {
+            "type": "number"
+        }
+    },
+    "required": ["comments", "topic", "tid", "minmark", "maxmark"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="comments">
+            <attribute name="topic"> <!-- topic name -->
+                <data type="string">
+                    <param name="maxLength">100</param>
+                </data>
+            </attribute>
+            <attribute name="tid"> <!-- topic identifier -->
+                <data type="string">
+                    <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                </data>
+            </attribute>
+            <attribute name="minmark"> <!-- minimum mark -->
+                <data type="double" />
+            </attribute>
+            <attribute name="maxmark"> <!-- maximum mark -->
+                <data type="double" />
+            </attribute>
+            <zeroOrMore>
+                <element name="comment"> <!-- node of the comment -->
+                    <element name="username"> <!-- username -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z\d_]{3,20}</param>
+                        </data>
+                    </element>
+                    <element name="fullname"> <!-- full name of the user -->
+                        <data type="string">
+                            <param name="maxLength">100</param>
+                        </data>
+                    </element>
+                    <element name="cid"> <!-- identifier othe commen -->
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
+                    </element>
+                    <choice> <!-- identifier of the parental comment -->
+                        <element name="pcid">
+                            <data type="string">
+                                <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                            </data>
+                        </element>
+                        <element name="pcid">
+                            <data type="string">
+                                <param name="length">0</param>
+                            </data>
+                        </element>
+                    </choice>
+                    <element name="text"> <!-- text of the comment -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">1024</param>
+                        </data>
+                    </element>
+                    <element name="time"> <!-- date and time of the comment creation -->
+                        <data type="string">
+                            <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool appendMsgComments($msgId, $minMark, $rpp = 20)```**
@@ -3049,7 +3781,8 @@ Reads and returns stripe of comments to the message and following after the comm
 *```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns stripe of comments to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of comments to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3161,6 +3894,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'minmark' => minimum.mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool updateMsgComments(string $msgId, double $maxMark)```**
@@ -3173,7 +3928,8 @@ Reads and returns stripe of comments to the message and following before the com
 *```maxMark```* - maximum mark.
 
 **Return values**  
-In case of success returns stripe of comments to the message as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns stripe of comments to the message as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3285,6 +4041,28 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'topic' => 'topic name',
+    'tid' => 'topic identifier',
+    'maxmark' => maximum.mark,
+    'comments' => array(
+        array(
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'cid' => 'identifier of the comment',
+            'pcid' => 'identifier of the parental comment',
+            'text' => 'text of the comment',
+            'time' => 'date and time of the comment creation'
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 **  **
 
 **```string / DOMDocument / bool pubMsgs(int $rpp = 20)```**
@@ -3296,7 +4074,8 @@ Returns a stripe with public messages from all users.
 *```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns a stripe with public messages from all users as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a stripe with public messages from all users as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3435,6 +4214,29 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark,
+    'maxmark' => maximum.mark
+)
+```
+
 ** **
 
 **```string / DOMDocument / bool appendPubMsgs(double $minMark, int $rpp = 20)```**
@@ -3446,7 +4248,8 @@ Returns a stripe with public messages from all users and following after the mes
 *```rpp```* - desired maximum number of records per page. Must have value from 1 or more. If value is less than 1, it is set equal to 1.
 
 **Return values**  
-In case of success returns as object ```DOMDocument``` a stripe with public messages from all users and following after the message with minimum mark, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a stripe with public messages from all users and following after the message with minimum mark as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```.  
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -3577,6 +4380,27 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'messages' => array(
+        array(
+            'uid' => user_identifier,
+            'username' => 'username',
+            'fullname' => 'full name of the user',
+            'id' => 'identifier of a message',
+            'source' => 'source of a message',
+            'title' => 'title of a message',
+            'text' => 'text of a message',
+            'time' => 'time of message creation',
+        ),
+        array(...),
+        ...
+    ),
+    'minmark' => minimum.mark
 ```
 
 ** **

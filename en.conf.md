@@ -71,7 +71,7 @@ Prefix of the database tables.
 **```MECCANO_DBSTORAGE_ENGINE```**
 
 **Description**  
-Prefered database storage engine.
+Prefered engine of the database storage.
 
 **Default value**  
 ```'MyISAM'```
@@ -83,7 +83,7 @@ Prefered database storage engine.
 **```MECCANO_CONF_FILE```**
 
 **Description**  
-Configuration file.
+The configuration file itself.
 
 **Default value**  
 ```__FILE__```
@@ -126,7 +126,7 @@ Folder that includes temporary files during execution of intermediate actions.
 Folder that includes php-libraries of installed plug-ins.
 
 **Default value**  
-```MECCANO_ROOT_DIR.'/php'```
+```MECCANO_ROOT_DIR.'/phplibs'```
 
 ** **
 
@@ -136,7 +136,17 @@ Folder that includes php-libraries of installed plug-ins.
 Folder that includes javascript-libraries of installed plug-ins.
 
 **Default value**  
-```MECCANO_ROOT_DIR.'/js'```
+```MECCANO_ROOT_DIR.'/jslibs'```
+
+** **
+
+**```MECCANO_CSS_DIR```**
+
+**Description**  
+Folder that includes css-libraries of installed plug-ins.
+
+**Default value**  
+```MECCANO_ROOT_DIR.'/csslibs'```
 
 ** **
 
@@ -148,6 +158,7 @@ Folder that includes variable files, related to installed plug-ins, such as imag
 **Default value**  
 ```MECCANO_ROOT_DIR.'/documents'```
 
+** **
 
 **```MECCANO_UNPACKED_PLUGINS```**
 
@@ -235,5 +246,27 @@ If constant gets value ```TRUE```, then information about risen error will be di
 
 **Default value**  
 ```FALSE```
+
+** **
+
+### Maintenance mode ###
+
+**```MECCANO_SERVICE_PAGES```**
+
+**Description**  
+A path to the folder that stores pages of the HTTP-statuses, a stub-page of the maintenance mode and a file with the settings of the maintenance mode.
+
+**Default value**  
+```MECCANO_ROOT_DIR.'/servpages'```
+
+** **
+
+**```MECCANO_MNTC_IP```**
+
+**Description**  
+A list of IP addresses which aren't affected by the maintenance mode. The addresses must be divided by commas.
+
+**Default value**  
+```'127.0.0.1'```
 
 **[>>> Contents <<<](en.index)**

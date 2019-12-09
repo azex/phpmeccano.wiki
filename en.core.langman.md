@@ -104,7 +104,8 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 Returns a list of available languages.
 
 **Return values**  
-In case of success returns a list of available language as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a list of available language as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -176,6 +177,21 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    array(
+        "id" => language_identifier,
+        "code" => language_code,
+        "name" => language_name,
+        "dir" => text_direction
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -603,7 +619,7 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 
 ** **
 
-**```array getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
 Returns title by defined name, section, plugin and language code.
@@ -615,11 +631,70 @@ Returns title by defined name, section, plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns title and text direction as array ```array('title' => "sample text title", 'dir' => "text direction [ltr of rtl]")``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns title and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- title -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample title", 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 
-**```array getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
 Returns title and text by defined name, section, plugin and language code.
@@ -631,14 +706,103 @@ Returns title and text by defined name, section, plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns title, text, time of creation/editing and text direction as array ```array('title' => "sample text title", 'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00, 'dir' => "text direction [ltr of rtl]")``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns title, text, time of creation/editing and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- text title -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- text -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- date of the text creation -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- date of the last text editing -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample text title", 
+    'document' => "sample text", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 
 **```array getTitles(string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Description**  
-Returns all title by defined section, plugin and language code.
+Returns all titles by defined section plugin and language code for using it by principle key-value.
 
 **Parameters**  
 *```section```* - section name, matches pattern *[a-zA-Z\d_]{3,40}*.  
@@ -646,11 +810,66 @@ Returns all title by defined section, plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns titles as array ```array('title_name' => "title" ...)``` in case of success. Otherwise returns ```FALSE```.
+In case of success returns all titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="titles">
+            <zeroOrMore>
+                <element name="title"> <!-- title node -->
+                    <attribute name="name"> <!-- title name -->
+                        <data type="string"> <!-- title -->
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <data type="string">
+                        <param name="minLength">1</param>
+                        <param name="maxLength">128</param>
+                    </data>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "title1" => "title #1",
+    "title2" => "title #2"
+    ...
+)
+```
 
 ** **
 
-**```DOMDocument getAllTextsXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getAllTextsList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of all text titles by defined section, plugin, and language code.
@@ -663,7 +882,8 @@ Returns list of all text titles by defined section, plugin, and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a whole list of text titles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a whole list of text titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -769,9 +989,29 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "texts" => array(
+        array(
+            "id" => text_identifier,
+            "title" => text_title,
+            "name" => text_name,
+            "created" => date_of_text_creation,
+            "edited" => date_of_text_editing
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```array getTextById(int $id)```**
+**```array / bool / DOMDocument / string getTextById(int $id)```**
 
 **Description**  
 Returns text by defined identifier.
@@ -780,7 +1020,96 @@ Returns text by defined identifier.
 *```id```* - text identifier.
 
 **Return values**  
-In case of success returns title and text as array like ```array('title' => "sample text title",'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00)```, otherwise returns ```FALSE```.
+In case of success returns title, text, time of creation/editing and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- text title -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- text -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- date of the text creation -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- date of the last text editing -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample text title", 
+    'document' => "sample text", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 
@@ -800,7 +1129,7 @@ Array like ```array('records' => int $totalTexts, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTextsXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextsList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns a page with text titles by defined section, plugin and language code.
@@ -816,7 +1145,8 @@ Returns a page with text titles by defined section, plugin and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a page with text titles as object DOMDocument, or as string JSON, otherwise returns FALSE.  
+In case of success returns a page with text titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -892,7 +1222,7 @@ XML structure is described by the following schema RELAX NG:
             </attribute>
             <zeroOrMore>
                 <element name="text"> <!-- text node -->
-                    <element name="id"> <!-- text identitifer -->
+                    <element name="id"> <!-- text identifer -->
                         <data type="positiveInteger" />
                     </element>
                     <element name="title"> <!-- text title -->
@@ -922,12 +1252,32 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "texts" => array(
+        array(
+            "id" => text_identifier,
+            "title" => text_title,
+            "name" => text_name,
+            "created" => date_of_text_creation,
+            "edited" => date_of_text_editing
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array getTexts($section, $plugin, $code = MECCANO_DEF_LANG)```**
 
 **Description**  
-Returns text titles by defined section plugin and language code.
+Returns all texts with titles by defined section plugin and language code for using it by principle key-value.
 
 **Parameters**  
 *```section```* - section name, matches pattern *[a-zA-Z\d_]{3,40}*.  
@@ -935,7 +1285,84 @@ Returns text titles by defined section plugin and language code.
 *```code```* - language code, matches pattern *[a-z]{2}-[A-Z]{2}*.
 
 **Return values**  
-Returns section titles as array like ```array('text_name' => "text" ...)```, otherwise returns ```FALSE```.
+In case of success returns all texts with titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "object",
+            "properties": {
+                "title" : {
+                    "type": "string",
+                    "maxLength": 128
+                },
+                "document": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65535
+                }
+            },
+            "required": ["title", "document"]
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="texts">
+            <zeroOrMore>
+                <element name="text"> <!-- text block -->
+                    <attribute name="name"> <!-- text name -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <element name="title"> <!-- text title -->
+                        <data type="string">
+                            <param name="maxLength">128</param>
+                        </data>
+                    </element>
+                    <element name="document"> <!-- document text -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">65535</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "text_name" => array(
+        "title" => "text title",
+        "document" => "document text"
+    ),
+    "other_text_name" => array(...)
+    ...
+)
+```
 
 ** **
 
@@ -955,7 +1382,7 @@ Array like ```array('records' => int $totalTitles, 'pages' => int $totalPages)``
 
 ** **
 
-**```DOMDocument getTitlesXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitlesList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns page with titles by defined section, plugin and language code.
@@ -971,7 +1398,8 @@ Returns page with titles by defined section, plugin and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a page with titles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a page with titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1059,9 +1487,27 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "titles" => array(
+        array(
+            "id" => title_identifier,
+            "title" => title,
+            "name" => title_name
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```DOMDocument getAllTitlesXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getAllTitlesList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of all titles by defined section, plugin, and language code.
@@ -1074,7 +1520,8 @@ Returns list of all titles by defined section, plugin, and language code.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns a whole list of titles as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a whole list of titles as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1162,9 +1609,27 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "code" => language_code,
+    "dir" => text_direction,
+    "titles" => array(
+        array(
+            "id" => title_identifier,
+            "title" => title,
+            "name" => title_name
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```string getTitleById(int $id)```**
+**```array / bool / DOMDocument / string getTitleById(int $id)```**
 
 **Description**  
 Returns title by identifier.
@@ -1173,7 +1638,66 @@ Returns title by identifier.
 *```id```* - title identifier.
 
 **Return values**  
-Returns title as string. Otherwise returns ```FALSE```.
+In case of success returns title and text direction as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
+JSON structure is described by the following schema JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+XML structure is described by the following schema RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- title -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- text direction -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    'title' => "sample title", 
+    'dir' => "text direction [ltr of rtl]"
+)
+```
 
 ** **
 
@@ -1191,7 +1715,7 @@ Array like ```array('records' => int $totalSections, 'pages' => int $totalPages)
 
 ** **
 
-**```DOMDocument getTextSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTextSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of text sections of the plugin.
@@ -1205,7 +1729,8 @@ Returns list of text sections of the plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns list of text plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of text plugins of the plugin as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1294,6 +1819,26 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "plugin" => plugin_name,
+    "sections" => array(
+        array(
+            "id" => section_identifier,
+            "name" => section_name,
+            "static" => section_type,
+            "contains" => number_of_records
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array sumTitleSections(string $plugin, int $rpp = 20)```**
@@ -1310,7 +1855,7 @@ Returns summary data about title sections of the plugin.
 
 ** **
 
-**```DOMDocument getTitleSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of title sections of the plugin.
@@ -1324,7 +1869,8 @@ Returns list of title sections of the plugin.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns list of title plugins of the plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of title plugins of the plugin as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1413,6 +1959,26 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "plugin" => plugin_name,
+    "sections" => array(
+        array(
+            "id" => section_identifier,
+            "name" => section_name,
+            "static" => section_type,
+            "contains" => number_of_records
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array sumTextNames(string $plugin, string $section, int $rpp = 20)```**
@@ -1430,7 +1996,7 @@ Array like ```array('records' => int $totalNames, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTextNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of text names by plugin and section.
@@ -1445,7 +2011,8 @@ Returns list of text names by plugin and section.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns text names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns text names as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1538,6 +2105,26 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    "plugin" => plugin_name,
+    "section" => section_name,
+    "texts" => array(
+        array(
+            "id" => name_identifier,
+            "name" => name,
+            "languages" => array("la-NG", ...)
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array sumTitleNames(string $plugin, string $section, int $rpp = 20)```**
@@ -1555,7 +2142,7 @@ Array like ```array('records' => int $totalNames, 'pages' => int $totalPages)```
 
 ** **
 
-**```DOMDocument getTitleNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Description**  
 Returns list of title names by plugin and section.
@@ -1570,7 +2157,8 @@ Returns list of title names by plugin and section.
 *```ascent```* - sorting direction. Descending sort is applied if value is ```FALSE```. Ascending sort is applied if value is ```TRUE```.
 
 **Return values**  
-In case of success returns title names as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns title names as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -1661,6 +2249,26 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "plugin" => plugin_name,
+    "section" => section_name,
+    "titles" => array(
+        array(
+            "id" => name_identifier,
+            "name" => name,
+            "languages" => array("la-NG", ...)
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
 ```
 
 ** **

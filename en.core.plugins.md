@@ -51,7 +51,8 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 Returns list of preliminarily unpacked packages.
 
 **Return values**  
-In case of success returns list of preliminarily unpacked packages as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns list of preliminarily unpacked packages as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -128,6 +129,21 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        'short' => 'plugin name',
+        'full' => 'full name of the plugin',
+        'version' => 'plugin version',
+        'action' => 'action that can be done'
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument aboutUnpacked(string $plugin)```**
@@ -139,7 +155,8 @@ Returns information about unpacked package.
 *```plugin```* - name of unpacked plugin, matches pattern *[a-zA-Z\d_]{3,30}*.
 
 **Return values**  
-In case of success returns information about unpacked package as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns information about unpacked package as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -263,6 +280,23 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    'short' => 'plugin name',
+    'full' => 'full name of the plugin',
+    'version' => 'plugin version',
+    'about' => 'plugin description',
+    'credits' => 'developers of the plugin',
+    'url' => 'web site of the plugin',
+    'email' => 'contact e-mail address',
+    'license' => 'license used by the plugin',
+    'depends' => 'dependences required for plugin',
+    'action' => 'action that can be done'
+)
+```
+
 ** **
 
 **```int pluginData(string $plugin)```**
@@ -314,7 +348,8 @@ Returns ```TRUE``` in case of success. Otherwise returns ```FALSE```.
 Returns a whole list of installed plugins.
 
 **Return values**  
-In case of success returns a whole list of installed plugins as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns a whole list of installed plugins as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -388,6 +423,21 @@ XML structure is described by the following schema RELAX NG:
 </grammar>
 ```
 
+Array structure has a view like:
+
+```
+array(
+    array(
+        "short" => 'plugin name',
+        "full" => 'full name of the plugin',
+        "version" => 'plugin version',
+        "time" => 'date and time of the plugin installation'
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument aboutInstalled(string $plugin)```**
@@ -399,7 +449,8 @@ Returns information about installed plugin.
 *```plugin```* - short name of installed plugin, matches pattern *[a-zA-Z\d_]{3,30}*.
 
 **Return values**  
-In case of success returns information about installed plugin as object ```DOMDocument```, or as string JSON, otherwise returns ```FALSE```.  
+In case of success returns information about installed plugin as object ```DOMDocument```, as string JSON, or as array, otherwise returns ```FALSE```. 
+
 JSON structure is described by the following schema JSON Schema:
 
 ```
@@ -509,6 +560,22 @@ XML structure is described by the following schema RELAX NG:
         </element>
     </start>
 </grammar>
+```
+
+Array structure has a view like:
+
+```
+array(
+    "short" => 'plugin name',
+    "full" => 'ull name of the plugin',
+    "version" => 'plugin version',
+    "time" => 'date and time of the plugin installation',
+    "about" => 'description of the plugin',
+    "credits" => 'developers of the plugin',
+    "url" => 'web site of the plugin',
+    "email" => 'e-mail address for contact',
+    "license" => 'license that is used for plugin'
+)
 ```
 
 ** **

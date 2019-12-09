@@ -95,6 +95,10 @@
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "name": {
             "type": "string",
             "minLength": 1,
@@ -118,7 +122,7 @@
             "minimum": 0
         }
     },
-    "required": ["name", "description", "time", "active", "usum"]
+    "required": ["id", "name", "description", "time", "active", "usum"]
 }
 ```
 
@@ -132,6 +136,9 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="group">
+            <element name="id"> <!-- идентификатор группы -->
+                <data type="positiveInteger" />
+            </element>
             <element name="name"> <!-- имя группы -->
                 <data type="string">
                     <param name="minLength">1</param>
@@ -160,6 +167,19 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'id' => идентификатор_группы,
+    'name' => имя_группы,
+    'description' => описание_группы,
+    'time' => время_создания_группы,
+    'active' => статус_группы,
+    'usum' => количество_пользователей_в_группе
+)
 ```
 
 ** **
@@ -309,6 +329,21 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    array(
+        'id' => идентификатор_группы,
+        'name' => имя_группы,
+        'time' => время_создания_группы,
+        'active' => статус_группы
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument getAllGroups(array $orderBy = array('id'), bool $ascent = FALSE)```**
@@ -394,6 +429,21 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    array(
+        'id' => идентификатор_группы,
+        'name' => имя_группы,
+        'time' => время_создания_группы,
+        'active' => статус_группы
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -505,6 +555,10 @@
     "$schema": "http://json-schema.org/schema#",
     "type": "object",
     "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "username": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9_]{3,20}$"
@@ -536,7 +590,7 @@
             "maxLength": 50
         }
     },
-    "required": ["username", "fullname", "email", "time", "active", "gid", "group"]
+    "required": ["id", "username", "fullname", "email", "time", "active", "gid", "group"]
 }
 ```
 
@@ -550,6 +604,9 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="user">
+            <element name="id"> <!-- идентификатор пользователя -->
+                <data type="positiveInteger" />
+            </element>
             <element name="username"> <!-- имя пользователя -->
                 <data type="string">
                     <param name="pattern">[a-zA-Z\d_]{3,20}</param>
@@ -590,6 +647,21 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    'id' => идентификатор_пользователя,
+    'username' => имя_пользователя,
+    'fullname' => полное_имя_пользователя,
+    'email' => адрес_электронной_почты,
+    'time' => время_создания_пользователя,
+    'active' => статус_пользователя,
+    'gid' => идентификатор_группы_пользователя,
+    'group' => имя_группы_пользователя
+)
+```
+
 ** **
 
 **```DOMDocument userPasswords(int $userId)```**
@@ -609,25 +681,34 @@
 
 {
     "$schema": "http://json-schema.org/schema#",
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-            "id": {
-                "type": "integer",
-                "minimum": 1
-            },
-            "description": {
-                "type": "string",
-                "maxLength": 30
-            },
-            "limited": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1
-            }
+    "type": "object",
+    "properties": {
+        "uid": {
+            "type": "integer",
+            "minimum": 1
         },
-        "required": ["id", "description", "limited"]
+        "passwords": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 30
+                    },
+                    "limited": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                    }
+                },
+                "required": ["id", "description", "limited"]
+            }
+        }
     }
 }
 ```
@@ -642,10 +723,15 @@
 <grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
     <start>
         <element name="security">
+            <attribute name="uid"> <!-- идентификатор пользователя -->
+                <data type="positiveInteger" />
+            </attribute>
             <oneOrMore>
                 <element name="password"> <!-- инфомация о пароле -->
                     <element name="id"> <!-- идентификатор пароля -->
-                        <data type="positiveInteger" />
+                        <data type="string">
+                            <param name="pattern">[a-z\d]{8}-[a-z\d]{4}-4[a-z\d]{3}-[a-z\d]{4}-[a-z\d]{12}</param>
+                        </data>
                     </element>
                     <element name="description"> <!-- описание пароля -->
                         <data type="string">
@@ -663,6 +749,23 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'uid' => идентификатор_пользователя,
+    'passwords' => array(
+        array(
+            'id' => идентификатор_пароля,
+            'description' => описание_пароля,
+            'limited' => тип_пароля
+        ),
+        array(...),
+        ...
+    )
+)
 ```
 
 ** **
@@ -702,7 +805,7 @@
 
 ** **
 
-**```bool delPassword(int $passwId, int $userId, bool $log = TRUE)```**
+**```bool delPassword(string $passwId, int $userId, bool $log = TRUE)```**
 
 **Описание**  
 Удаляет вторичный пароль пользователя.
@@ -717,7 +820,7 @@
 
 ** **
 
-**```bool setPassword(int $passwId, int $userId, string $password, bool $log = TRUE)```**
+**```bool setPassword(string $passwId, int $userId, string $password, bool $log = TRUE)```**
 
 **Описание**  
 Задает новое значение пароля пользователя.
@@ -778,7 +881,7 @@
 
 ** **
 
-**```bool changePassword(int $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
+**```bool changePassword(string $passwId, int $userId, int $oldPassw, int $newPassw, bool $log = TRUE)```**
 
 **Описание**  
 Меняет старый пароль пользователя на новый.
@@ -930,6 +1033,25 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    array(
+        id' => идентификатор_пользователя,
+        'username' => имя_пользователя,
+        'fullname' => полное_имя_пользователя,
+        'email' => адрес_электронной_почты,
+        'group' => имя_группы_пользователя,
+        'gid' => идентификатор_группы_пользователя,
+        'time' => время_создания_пользователя,
+        'active' => статус_пользователя
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```DOMDocument getAllUsers(array $orderBy = array('id'), bool $ascent = FALSE)```**
@@ -1052,6 +1174,25 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    array(
+        id' => идентификатор_пользователя,
+        'username' => имя_пользователя,
+        'fullname' => полное_имя_пользователя,
+        'email' => адрес_электронной_почты,
+        'group' => имя_группы_пользователя,
+        'gid' => идентификатор_группы_пользователя,
+        'time' => время_создания_пользователя,
+        'active' => статус_пользователя
+    ),
+    array(...),
+    ...
+)
+```
+
 ** **
 
 **```bool setUserLang(int $userId, string $code = MECCANO_DEF_LANG)```**
@@ -1062,6 +1203,34 @@
 **Принимаемые значения**  
 *```userId```* - идентификатор пользователя.  
 *```code```* - код задаваемого языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.  
+
+**Возвращаемые значения**  
+В случае успеха возвращает ```TRUE```, иначе ```FALSE```.
+
+** **
+
+**```bool enable2FA(string $passwId, int $userId)```**
+
+**Описание**  
+Включает двухфакторную аутентификацию для указанного пароля пользователя.
+
+**Принимаемые значения**  
+*```passwId```* - идентификатор пароля.  
+*```userId```* - идентификатор пользователя.  
+
+**Возвращаемые значения**  
+В случае успеха возвращает ```TRUE```, иначе ```FALSE```.
+
+** **
+
+**```bool disable2FA(string $passwId, int $userId)```**
+
+**Описание**  
+Выключает двухфакторную аутентификацию для указанного пароля пользователя.
+
+**Принимаемые значения**  
+*```passwId```* - идентификатор пароля.  
+*```userId```* - идентификатор пользователя.  
 
 **Возвращаемые значения**  
 В случае успеха возвращает ```TRUE```, иначе ```FALSE```.

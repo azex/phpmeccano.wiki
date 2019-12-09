@@ -104,7 +104,8 @@
 Возвращает список доступных языков.
 
 **Возвращаемые значения**  
-В случае успеха возвращает список доступных языков в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает FALSE.  
+В случае успеха возвращает список доступных языков в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -176,6 +177,21 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    array(
+        "id" => идентификатор_языка,
+        "code" => код_языка,
+        "name" => название_языка,
+        "dir" => направление_текста
+    ),
+    array(...),
+    ...
+)
 ```
 
 ** **
@@ -603,7 +619,7 @@
 
 ** **
 
-**```array getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getTitle(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
 Возвращает заголовок по заданным имени, разделу, плагину и коду языка.
@@ -615,11 +631,70 @@
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовок и направление отображения текста как массив вида ```array('title' => "sample text title", 'dir' => "text direction [ltr of rtl]")```, иначе ```FALSE```.
+В случае успеха возвращает заголовок и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- заголовок -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка", 
+    'dir' => "направление текста [ltr или rtl]"
+)
+```
 
 ** **
 
-**```array getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
+**```array / bool / DOMDocument / string getText(string $name, string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
 Возвращает заголовок и текст по заданным имени, разделу, плагину и коду языка.
@@ -631,14 +706,103 @@
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовок, текст, время создания/редактирования и направление отображения текста как массив вида ```array('title' => "sample text title", 'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00, 'dir' => "text direction [ltr of rtl]")```, иначе ```FALSE```.
+В случае успеха возвращает заголовок, текст, время создания/редактирования и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- заголовок текста -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- текст -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- дата создания текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- дата последнего редактирования текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка текста", 
+    'document' => "пример текста", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "направление текста [ltr или rtl]"
+)
+```
 
 ** **
 
 **```array getTitles(string $section, string $plugin, string $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
-Возвращает все заголовки по заданным разделу, плагину и коду языка.
+Возвращает все заголовки по заданным разделу, плагину и коду языка для использования по принципу ключ-значение.
 
 **Принимаемые значения**  
 *```section```* - имя раздела, соответствующее шаблону *[a-zA-Z\d_]{3,40}*.  
@@ -646,11 +810,66 @@
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-Заголовки раздела в виде массива вида ```array('title_name' => "title" ...)```, иначе ```FALSE```.
+В случае успеха возвращает все заголовки в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="titles">
+            <zeroOrMore>
+                <element name="title"> <!-- блок заголовка -->
+                    <attribute name="name"> <!-- имя заголовка -->
+                        <data type="string"> <!-- заголовок -->
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <data type="string">
+                        <param name="minLength">1</param>
+                        <param name="maxLength">128</param>
+                    </data>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "title1" => "заголовок #1",
+    "title2" => "заголовок #2"
+    ...
+)
+```
 
 ** **
 
-**```DOMDocument getAllTextsXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getAllTextsList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовков всех текстов по заданным разделу, плагину и коду языка.
@@ -663,7 +882,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает список заголовков всех текстов в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает список заголовков всех текстов в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -769,9 +989,29 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    "code" => код_языка,
+    "dir" => направление_текста,
+    "texts" => array(
+        array(
+            "id" => идентификатор_текста,
+            "title" => заголовок_текста,
+            "name" => имя_текста,
+            "created" => дата_создания_текста,
+            "edited" => дата_редактирования_текста
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```array getTextById(int $id)```**
+**```array / bool / DOMDocument / string getTextById(int $id)```**
 
 **Описание**  
 Возвращает текст по заданному идентификатору.
@@ -780,7 +1020,96 @@
 *```id```* - идентификатор текста.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовок и текст в виде массива вида ```array('title' => "sample text title",'document' => "sample text", 'created' => 0000-00-00 00:00:00, 'edited' => 0000-00-00 00:00:00)```, иначе ```FALSE```.
+В случае успеха возвращает заголовок, текст, время создания/редактирования и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "maxLength": 128
+        },
+        "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65535
+        },
+        "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "edited": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}$"
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "document", "created", "edited", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="text">
+            <element name="title"> <!-- заголовок текста -->
+                <data type="string">
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="document"> <!-- текст -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">65535</param>
+                </data>
+            </element>
+            <element name="created"> <!-- дата создания текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="edited"> <!-- дата последнего редактирования текста -->
+                <data type="string">
+                    <param name="pattern">[0-9]{4}(-[0-9]{2}){2} [0-2][0-9](:[0-5][0-9]){2}</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка текста", 
+    'document' => "пример текста", 
+    'created' => 0000-00-00 00:00:00, 
+    'edited' => 0000-00-00 00:00:00, 
+    'dir' => "направление текста [ltr или rtl]"
+)
+```
 
 ** **
 
@@ -800,7 +1129,7 @@
 
 ** **
 
-**```DOMDocument getTextsXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextsList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает страницу с заголовками текстов по заданным разделу, плагину и коду языка.
@@ -816,7 +1145,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает страницу с заголовками текстов в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает страницу с заголовками текстов в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -922,12 +1252,32 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    "code" => код_языка,
+    "dir" => направление_текста,
+    "texts" => array(
+        array(
+            "id" => идентификатор_текста,
+            "title" => заголовок_текста,
+            "name" => имя_текста,
+            "created" => дата_создания_текста,
+            "edited" => дата_редактирования_текста
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array getTexts($section, $plugin, $code = MECCANO_DEF_LANG)```**
 
 **Описание**  
-Возвращает заголовки текстов по заданным разделу, плагину и коду языка.
+Возвращает все тексты с заголовками по заданным разделу, плагину и коду языка для использования по принципу ключ-значение.
 
 **Принимаемые значения**  
 *```section```* - имя раздела, соответствующее шаблону *[a-zA-Z\d_]{3,40}*.  
@@ -935,7 +1285,84 @@
 *```code```* - код языка, соответствующий шаблону *[a-z]{2}-[A-Z]{2}*.
 
 **Возвращаемые значения**  
-Заголовки раздела в виде массива вида ```array('text_name' => "text" ...)```, иначе ```FALSE```.
+В случае успеха возвращает все тексты с заголовками в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^[a-zA-Z0-9_]{3,40}$": {
+            "type": "object",
+            "properties": {
+                "title" : {
+                    "type": "string",
+                    "maxLength": 128
+                },
+                "document": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65535
+                }
+            },
+            "required": ["title", "document"]
+        }
+    },
+    "additionalProperties": false
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="texts">
+            <zeroOrMore>
+                <element name="text"> <!-- блок текста -->
+                    <attribute name="name"> <!-- имя текста -->
+                        <data type="string">
+                            <param name="pattern">[a-zA-Z0-9_]{3,40}</param>
+                        </data>
+                    </attribute>
+                    <element name="title"> <!-- заголовок текста -->
+                        <data type="string">
+                            <param name="maxLength">128</param>
+                        </data>
+                    </element>
+                    <element name="document"> <!-- текст документа -->
+                        <data type="string">
+                            <param name="minLength">1</param>
+                            <param name="maxLength">65535</param>
+                        </data>
+                    </element>
+                </element>
+            </zeroOrMore>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "имя_текста" => array(
+        "title" => "заголовок текста",
+        "document" => "текст документа"
+    ),
+    "другое_имя_текста" => array(...)
+    ...
+)
+```
 
 ** **
 
@@ -955,7 +1382,7 @@
 
 ** **
 
-**```DOMDocument getTitlesXML(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitlesList(string $section, string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает страницу с заголовками по заданным разделу, плагину и коду языка.
@@ -971,7 +1398,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает страницу с заголовками в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает страницу с заголовками в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1059,9 +1487,27 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    "code" => код_языка,
+    "dir" => направление_текста,
+    "titles" => array(
+        array(
+            "id" => идентификатор_заголовка,
+            "title" => заголовок,
+            "name" => имя_заголовка
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```DOMDocument getAllTitlesXML(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getAllTitlesList(string $section, string $plugin, string $code = MECCANO_DEF_LANG, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список всех заголовков по заданным разделу, плагину и коду языка.
@@ -1074,7 +1520,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает список всех заголовков в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает список всех заголовков в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1162,9 +1609,27 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    "code" => код_языка,
+    "dir" => направление_текста,
+    "titles" => array(
+        array(
+            "id" => идентификатор_заголовка,
+            "title" => заголовок,
+            "name" => имя_заголовка
+        ),
+        array(...),
+        ...
+    )
+)
+```
+
 ** **
 
-**```string getTitleById(int $id)```**
+**```array / bool / DOMDocument / string getTitleById(int $id)```**
 
 **Описание**  
 Возвращает заголовок по идентификатору.
@@ -1173,7 +1638,66 @@
 *```id```* - идентификатор заколовка.
 
 **Возвращаемые значения**  
-Заголовок, как строку. Иначе возвращает ```FALSE```.
+В случае успеха возвращает заголовок и направление отображения текста в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
+Структура JSON описывается следующей схемой JSON Schema:
+
+```
+#!json
+
+{
+    "$schema": "http://json-schema.org/schema#",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+        },
+        "dir": {
+            "type": "string",
+            "pattern": "^(ltr|rtl)$"
+        }
+    },
+    "required": ["title", "dir"]
+}
+```
+
+Структура XML описывается следующей схемой RELAX NG:
+
+```
+#!xml
+
+<?xml version="1.0"?>
+
+<grammar datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" >
+    <start>
+        <element name="string">
+            <element name="title"> <!-- заголовок -->
+                <data type="string">
+                    <param name="minLength">1</param>
+                    <param name="maxLength">128</param>
+                </data>
+            </element>
+            <element name="dir"> <!-- направление текста -->
+                <choice>
+                    <value>ltr</value>
+                    <value>rtl</value>
+                </choice>
+            </element>
+        </element>
+    </start>
+</grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    'title' => "пример заголовка", 
+    'dir' => "направление текста [ltr или rtl]"
+)
+```
 
 ** **
 
@@ -1191,7 +1715,7 @@
 
 ** **
 
-**```DOMDocument getTextSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTextSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список текстовых разделов плагина.
@@ -1205,7 +1729,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает список текстовых разделов плагина в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает список текстовых разделов плагина в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1292,6 +1817,26 @@
         </data>
     </define>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "plugin" => имя_плагина,
+    "sections" => array(
+        array(
+            "id" => идентификатор_раздела,
+            "name" => имя_раздела,
+            "static" => тип_раздела,
+            "contains" => количество_записей
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
 ```
 
 ** **
@@ -1310,7 +1855,7 @@
 
 ** **
 
-**```DOMDocument getTitleSectionsXML(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleSectionsList(string $plugin, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовочных разделов плагина.
@@ -1324,7 +1869,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает список заголовочных разделов плагина в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает список заголовочных разделов плагина в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1411,6 +1957,26 @@
         </data>
     </define>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "plugin" => имя_плагина,
+    "sections" => array(
+        array(
+            "id" => идентификатор_раздела,
+            "name" => имя_раздела,
+            "static" => тип_раздела,
+            "contains" => количество_записей
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
 ```
 
 ** **
@@ -1430,7 +1996,7 @@
 
 ** **
 
-**```DOMDocument getTextNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
+**```DOMDocument getTextNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = 'id', bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список текстовых имен по плагину и разделу.
@@ -1445,7 +2011,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает текстовые имена в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает текстовые имена в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```.
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1538,6 +2105,26 @@
 </grammar>
 ```
 
+Структура массива имеет вид подобный:
+
+```
+array(
+    "plugin" => имя_плагина,
+    "section" => имя раздела,
+    "texts" => array(
+        array(
+            "id" => идентификатор имени,
+            "name" => имя,
+            "languages" => array("яз-ЫК", ...)
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
+```
+
 ** **
 
 **```array sumTitleNames(string $plugin, string $section, int $rpp = 20)```**
@@ -1555,7 +2142,7 @@
 
 ** **
 
-**```DOMDocument getTitleNamesXML(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
+**```DOMDocument getTitleNamesList(string $plugin, string $section, int $pageNumber, int $totalPages, int $rpp = 20, array $orderBy = array('id'), bool $ascent = FALSE)```**
 
 **Описание**  
 Возвращает список заголовочных имен по плагину и разделу.
@@ -1570,7 +2157,8 @@
 *```ascent```* - направление сортировки. При значении ```FALSE```, применяется сортировка по убывающей. При значении ```TRUE``` применяется сортировка по возрастающей.
 
 **Возвращаемые значения**  
-В случае успеха возвращает заголовочные имена в виде объекта ```DOMDocument```, либо строки в формате JSON, иначе возвращает ```FALSE```.  
+В случае успеха возвращает заголовочные имена в виде объекта ```DOMDocument```, строки в формате JSON, либо массива, иначе возвращает ```FALSE```. 
+
 Структура JSON описывается следующей схемой JSON Schema:
 
 ```
@@ -1661,6 +2249,26 @@
         </element>
     </start>
 </grammar>
+```
+
+Структура массива имеет вид подобный:
+
+```
+array(
+    "plugin" => имя_плагина,
+    "section" => имя раздела,
+    "titles" => array(
+        array(
+            "id" => идентификатор имени,
+            "name" => имя,
+            "languages" => array("яз-ЫК", ...)
+        ),
+        array(
+            ...
+        ),
+        ...
+    )
+)
 ```
 
 ** **
