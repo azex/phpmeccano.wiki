@@ -1,8 +1,8 @@
 **[>>> Contents <<<](en.index)**
 
-# Installation package of the plug-in (version of specification 0.3) #
+# Installation package of a plug-in (version of specification 0.3) #
 
-## Structure of the package ##
+## Structure of a package ##
 
 Installation package of the plug-in is a simple zip-archive that includes the following folders and files:
 
