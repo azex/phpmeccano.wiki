@@ -1,55 +1,61 @@
 **[>>> Contents <<<](en.index)**
 
-# phpMeccano web programming framework (version 0.1.0) #
+# phpMeccano web programming framework (version 0.2.0) #
 
 ## General features ##
 
-phpMeccano is the open-source module-structured PHP framework. Framework phpMeccano gives API next abilities:
+phpMeccano is an open-source module-structured PHP framework. Framework phpMeccano gives APIs with the following abilities:
 
-* to create and to manage user groups;
-* to authenticate the user;
-* to control access to functions through group policy;
-* to create the multilingual interface;
-* to copy, to move and to remove local files and folders;
-* to log events;
-* to create and to share messages and files between contacts of the user like in simple social network;
-* to create topics to discuss and to comment them.
+* creation and management of the user groups;
+* authentication of the users, including 2FA;
+* control of access to functions through the group policy;
+* creation of the multilingual interface;
+* copying, moving and removing of the local files and folders;
+* logging of the events;
+* creation and sharing of the messages and files between contacts of the user like in simple social network;
+* creation of the topics to discuss and to comment them;
+* management of the web service's maintenance mode.
 
-Plug-in system allows to extend capacity and to add new features.
+Plug-in system allows to extend capabilities and to add new features.
 
-**Current version 0.1.0 is the second alpha version.**
+**Current framework version 0.2.0 is the third alpha version.**
 
 ## Requirements ##
 
 phpMeccano requires web server (*Apache*, *NGINX* or *lighttpd*) with installed and configured PHP and MySQL/MariaDB.  
-phpMeccano has been tested with the following environments:
+phpMeccano was tested with the following environments:
 
-*Apache 2.2.15 (Red Hat)*  
-*PHP 5.3.3/ 5.4.40*  
-*MySQL 5.1.73/ 5.5.50*
-
-** **
-
-*Apache 2.4.7 (Ubuntu)*  
-*PHP 5.5.9*  
-*MariaDB 10.0.26*
+* **Debian 10**
+* Apache 2.4.38
+* PHP 7.3.9 
+* MariaDB 10.3.17
 
 ** **
 
-*Apache 2.4.18 (Ubuntu)*  
-*PHP 7.0.8*  
-*MariaDB 10.0.26*
+* **CentOS Linux 7**
+* Apache 2.4.6
+* PHP 5.4.16 
+* MariaDB 5.5.64
 
 ** **
 
-*nginx/1.10.0 (Ubuntu)*  
-*PHP 7.0.8*  
-*MySQL 5.7.13*
+* **Ubuntu 18.04**
+* Apache 2.4.29
+* PHP 7.2.19
+* MySQL 5.7.27
 
 ** **
 
-*lighttpd/1.4.35 (Ubuntu)*  
-*PHP 7.0.8*  
-*MySQL 5.7.13*
+* **Ubuntu 18.04**
+* nginx/1.14.0
+* PHP 7.2.19
+* MySQL 8.0.17
+
+** **
+
+* **Ubuntu 18.04**
+* lighttpd/1.4.45
+* PHP 7.2.19
+* MySQL 8.0.17
 
 **[>>> Contents <<<](en.index)**
