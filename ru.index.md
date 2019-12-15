@@ -20,6 +20,7 @@
     * [Модуль plugins.php](ru.core.plugins)
     * [Модуль discuss.php](ru.core.discuss)
     * [Модуль share.php](ru.core.share)
+    * [Модуль maintenance.php](ru.core.maintenance)
 * Установочный пакет плагина (спецификация версии 0.3)
     * [Структура пакета](ru.installation.package)
     * [Вспомогательные скрипты и описание процессов установки и удаления плагина](ru.inst.rm.script)
