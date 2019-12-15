@@ -20,6 +20,7 @@
     * [Module plugins.php](en.core.plugins)
     * [Module discuss.php](en.core.discuss)
     * [Module share.php](en.core.share)
+    * [Module maintenance.php](en.core.maintenance)
 * Installation package of a plug-in (version of specification 0.3)
     * [Structure of the package](en.installation.package)
     * [Auxiliary scripts and description of processes of installation and deletion of the plugin](en.inst.rm.script)
